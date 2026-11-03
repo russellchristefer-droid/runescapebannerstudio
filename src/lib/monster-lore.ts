@@ -26,13 +26,13 @@ const LORE: Record<string, string> = {
   "osrs-blackdragon":
     "The late chromatic. Taverley and Myths’ Guild. Antifire. King Black Dragon is the wilderness vault on Bosses — do not treat this task as that room. Dragonkin made them meaner than the greens. You still eat the fire if the potion is down.",
   "osrs-babygreendragon":
-    "Cub stock. Corsair Cove and the Guild. Baby bones, not hide. Antifire is still the lesson because fire does not wait for adulthood. The adult assignment is a different click.",
+    "Cub stock. Brimhaven Dungeon and the Myths' Guild basement. Baby bones, not hide. They do not breathe fire. The adult assignment is a different click.",
   "osrs-babybluedragon":
-    "Taverley cubs under the adults. Same fire, smaller frame. Antifire. They are not a shortcut to blue hide.",
+    "Taverley cubs, and the later rooms under the Guild, the Isle of Souls, Corsair Cove, and Tapoyauik. They do not breathe fire. They are not a shortcut to blue hide.",
   "osrs-babyreddragon":
-    "Brimhaven cubs. The adults are next. Antifire. KBD stays on Bosses.",
+    "Brimhaven, Forthos, the Guild basement, and the Dragon Nest. The adults are next. They do not breathe fire. KBD stays on Bosses.",
   "osrs-babyblackdragon":
-    "The small black. Taverley and the Guild. Antifire. The King is a different door.",
+    "Taverley, the Charred Dungeon, the Guild basement, and Evil Chicken's Lair. They do not breathe fire. The King is a different door.",
   "osrs-bronzedragon":
     "First metal. Dragonkin work, not a chromatic with a tin coat. Long-range fire. Brimhaven or Catacombs. They are never alone. Antifire. Visage is a rumour you do not budget.",
   "osrs-irondragon":
@@ -79,13 +79,13 @@ const LORE: Record<string, string> = {
   "rs3-blackdragontask":
     "The task black. Taverley. Antifire. King Black Dragon is the wilderness vault on Bosses. Queen Black Dragon is another named door. This sheet is the floor colour.",
   "rs3-babygreendragon":
-    "The small green. Baby bones, not hide. Antifire is still the lesson.",
+    "Manor Farm only. Not a dungeon and not a slayer camp. They do not breathe fire. The combat greens are the adults.",
   "rs3-babybluedragon":
-    "Taverley cubs. Antifire. Adults are the next room.",
+    "Taverley cubs. They attack with magic. They do not breathe fire. Adults are the next room.",
   "rs3-babyreddragon":
-    "Brimhaven cubs. The adults are next. KBD stays on Bosses.",
+    "Brimhaven cubs. They do not breathe fire. The adults are next. KBD stays on Bosses.",
   "rs3-babyblackdragon":
-    "The small black. Antifire. The King is a different door.",
+    "Chaos Tunnels and Evil Chicken's Lair. They do not breathe fire. Not the Taverley lane. The King is a different door.",
   "rs3-bronzedragon":
     "First metal. Antifire. Play the bar. They are never alone. Brimhaven floor.",
   "rs3-irondragon":
@@ -117,7 +117,7 @@ const LORE: Record<string, string> = {
   "rs3-blackdemon":
     "Heavy demon. Taverley and Chaos Tunnels. Protect as the page says. K’ril Tsutsaroth stays on Bosses.",
   "rs3-hellhound":
-    "Fast melee. Protect Melee. Not a GWD commander. Cerberus-class rooms stay on Bosses.",
+    "Fast melee. Protect Melee. Not a God Wars commander. Old School's named hellhound stays on that game's Bosses page.",
   "rs3-abyssal":
     "They melee and teleport. Protect Melee. Play the bar. Weakness is slashing as a type. The Abyss is the country. Do not paste an Old School barrage paragraph here.",
   "rs3-abyssalsavage":

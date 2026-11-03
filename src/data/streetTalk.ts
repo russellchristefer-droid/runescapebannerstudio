@@ -47,9 +47,9 @@ const OSRS: Record<string, StreetBit[]> = {
     b("Local", "Hosidius grows. Shayzien drills."),
   ],
   osrsprif: [
-    b("Elf", "Song of the Elves is the door. This street is later."),
+    b("Elf", "The city opened. Walk the crystal, not the camp."),
     b("Guard", "Keep to the crystal. Don’t wander the walls."),
-    b("Singer", "Eight clans. No hour-voice on this street."),
+    b("Singer", "Eight clans. The crystal keeps the hour."),
     b("Porter", "Lletya was the camp. Walk it like a city."),
     b("Stall", "Crystal sings. Bank’s in the city."),
     b("Warden", "Gauntlet’s downstairs. Don’t start it in the square."),
@@ -124,7 +124,7 @@ const OSRS: Record<string, StreetBit[]> = {
     b("Clerk", "Rings first. Then the market."),
     b("Porter", "Canopy’s the joke at surface kings."),
     b("Stall", "Wheat and other people’s errands."),
-    b("Local", "Don’t lose the staff. That’s the wipe."),
+    b("Local", "Don’t lose the staff. The market will not wait."),
   ],
   osrsard: [
     b("Knight", "Two towns, one wall. Pick a gate."),
@@ -172,7 +172,7 @@ const OSRS: Record<string, StreetBit[]> = {
     b("Ninja ape", "Speak ape or stay on the dock."),
     b("Altar monkey", "Statue’s the law. Bow or walk."),
     b("Dock ape", "Boat’s the rule. Marim’s the town."),
-    b("Guard", "Customs first. No human faces past the gate."),
+    b("Guard", "Customs first. Humans stay on the boat."),
   ],
   osrsent: [
     b("Monk", "No weapons. No armour."),
@@ -463,7 +463,7 @@ const RS3: Record<string, StreetBit[]> = {
     b("Ninja ape", "Speak ape or stay on the dock."),
     b("Altar monkey", "Statue’s the law. Bow or walk."),
     b("Dock ape", "Boat’s the rule. Marim’s the town."),
-    b("Guard", "Customs first. No human faces past the gate."),
+    b("Guard", "Customs first. Humans stay on the boat."),
   ],
   goblin: [
     b("Goblin", "Big High War God lives in the huts."),
@@ -551,7 +551,7 @@ const RS3: Record<string, StreetBit[]> = {
     b("Ninja ape", "Speak ape or stay on the dock."),
     b("Altar monkey", "Statue’s the law. Bow or walk."),
     b("Dock ape", "Boat’s the rule. Marim’s the town."),
-    b("Guard", "Customs first. No human faces past the gate."),
+    b("Guard", "Customs first. Humans stay on the boat."),
   ],
   fortforinthry: [
     b("Guard", "The fort after the fort."),
@@ -590,7 +590,7 @@ const STREET_EXTRA_OSRS: Record<string, StreetBit[]> = {
   osrsslepe: [b("Sister", "The church is the town."), b("Local", "The nightmare is not the street."), b("Guard", "Boats on the river. Don’t wander the crypt."), b("Porter", "Slepe is a parish, not a capital."), b("Watch", "The sisterhood keeps the hour."), b("Clerk", "Bank if they let you. Then leave.")],
   osrsdark: [b("Vyre", "The cloak is the law."), b("Guard", "Meiyerditch is below. This is the city."), b("Local", "Sins of the Father opened the street."), b("Watch", "Wrong colours and you are prey."), b("Porter", "Canifis is a village. This is not."), b("Clerk", "The towers keep their own hour.")],
   osrsking: [b("Guard", "Statue square. Five houses meet here."), b("Local", "Not a sixth house. The civic ground."), b("Clerk", "Castle’s the building. The square is the town."), b("Porter", "Hosidius grows. Shayzien drills. You are between."), b("Watch", "Don’t pick a house and call this it."), b("Scout", "The statue is the map.")],
-  osrswinter: [b("Pyromancer", "A camp, not a house. The fire is the work."), b("Local", "Braziers, then you leave."), b("Guard", "The north is cold on purpose."), b("Porter", "Don’t file this as a city."), b("Watch", "Warmth is the mechanic."), b("Clerk", "The crate is the receipt. The camp is not a bank.")],
+  osrswinter: [b("Pyromancer", "A camp, not a house. The fire is the work."), b("Local", "Braziers first. Then you leave the cold."), b("Guard", "The north is cold on purpose."), b("Porter", "A camp. Not a city with a gate."), b("Watch", "Warmth is the work."), b("Clerk", "The crate is the camp’s whole bank.")],
   osrscamtorum: [b("Dwarf", "The mine is the street."), b("Guard", "Fortis is the capital. This is under it."), b("Local", "Cam Torum keeps its own dark."), b("Porter", "Don’t call it a second Varrock."), b("Watch", "The city is the rock."), b("Clerk", "Ore first. Forum never.")],
   osrsaldarin: [b("Sailor", "The voyage west can end on this dock."), b("Guard", "Not Fortis. A smaller street."), b("Local", "The sea is the road."), b("Porter", "Shade, then the market."), b("Watch", "Aldarin keeps a coastal hour."), b("Clerk", "Don’t walk the dunes and call it the capital.")],
   osrskastori: [b("Hunter", "Quetzals and the hills."), b("Guard", "Not a second Fortis."), b("Local", "The camp that became a street."), b("Porter", "Traps, not a forum."), b("Watch", "Kastori is the hunter town."), b("Clerk", "Leave the capital talk at the gate.")],

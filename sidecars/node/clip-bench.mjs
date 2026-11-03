@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Node sidecar for the clip bench.
+ * Node sidecar for the clip bench. Educational fan desk. Not a bot.
  * Calls sidecars/clip_bench.py so the MP4 matches the Python bench.
  */
 import { spawnSync } from "node:child_process";

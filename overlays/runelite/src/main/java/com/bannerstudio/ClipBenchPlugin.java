@@ -15,7 +15,7 @@ import net.runelite.client.ui.NavigationButton;
 
 @PluginDescriptor(
 	name = "Clip bench",
-	description = "Opens the standalone clip bench in a browser. Not a bot.",
+	description = "Educational fan desk. Opens the clip bench in a browser. Not a bot. Not the game.",
 	tags = {"clip", "video", "stream"}
 )
 public class ClipBenchPlugin extends Plugin

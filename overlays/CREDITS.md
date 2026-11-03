@@ -17,6 +17,14 @@ Created using intellectual property belonging to Jagex Limited under the terms o
 
 ## This studio
 
+Educational fan desk. Not a school. Studio for XDruid I [Alpha]. The game is not in these sidecars and is not served from the desk origin.
+
 Operator: Christefer Lee Russell-Barnett · russell.christefer@gmail.com  
+Legal correspondence: John Kiriakou · jck307@hotmail.com  
+Product manager: Tory Voight · vvoight@gmail.com  
+Co-founder: Lynn Everett · lynneverett333@gmail.com  
+Mail to them is studio correspondence. This file does not state a law firm or a retainer.
+
 Code licence: [LICENSE](../LICENSE) (studio code only, not Jagex art).  
-[NOTICE](../NOTICE)
+[NOTICE](../NOTICE)  
+Live desk: https://runescapebannerstudio.grok.me/legal

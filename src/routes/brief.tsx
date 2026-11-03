@@ -32,12 +32,13 @@ function BriefPage() {
         <ul className="list-disc space-y-2 pl-5 text-fg">
           <li>Twitch / YouTube / 9:16 plates from a town still</li>
           <li>Local clip bench · file stays on this machine</li>
-          <li>Independent fan desk · not Jagex</li>
+          <li>Educational fan desk · not Jagex · not a school</li>
+          <li>Studio for XDruid I [Alpha] · the game is not on this desk</li>
         </ul>
         <section>
           <h2 className="section-h2">What it is</h2>
           <p>
-            RuneScape Banner Studio is an independent fan desk in the browser. It is not Jagex®, not a game client, and not an official overlay. Old School RuneScape® and RuneScape® stay two games — two canons, two inventories, two streets. RuneScape: Dragonwilds™ is a third title in the same house, not a still well on this desk. Twitch® categories are Old School RuneScape and RuneScape. Wiki keeps the hour. This desk keeps the plate.
+            RuneScape Banner Studio is an educational fan desk in the browser. It teaches identification and keeps a local clip bench. It is not Jagex®, not a game client, not a school, and not an official overlay. Old School RuneScape® and RuneScape® stay two games — two canons, two inventories, two streets. RuneScape: Dragonwilds™ is a third title in the same house, not a still well on this desk. Twitch® categories are Old School RuneScape and RuneScape. Wiki keeps the hour. This desk keeps the plate.
           </p>
         </section>
         <section>
@@ -91,14 +92,14 @@ function BriefPage() {
               Alt1 and RuneLite sidecars live on GitHub only. Still compositor and clip bench are separate add-app / sideload plugins. They do not click. They are not Plugin Hub. Marks stay Jagex's.
             </li>
             <li>
-              <In to="/legal">Legal</In> — Fan Content Policy sentence, name, mail. <In to="/donate">Donate</In> — optional Cash App tip. Not Jagex. Not a guild bank.
+              <In to="/legal">Legal</In> — educational fan desk. Fan Content Policy for the desk only. XDruid I [Alpha] is the studio’s original game, played at xdruidi.grok.me on a desktop browser. This desk does not host it. Public source: russellchristefer-droid/XDruidI--ALPHA-PUBLIC. Operator: Christefer Lee Russell-Barnett. Legal correspondence: John Kiriakou. Product manager: Tory Voight. Co-founder: Lynn Everett. <In to="/donate">Donate</In> — optional Cash App tip. Not Jagex. Not a guild bank.
             </li>
           </ul>
         </section>
         <section>
           <h2 className="section-h2">What it cannot do</h2>
           <p>
-            Run the game. Reset a PIN. Sell gold. Write the patch. Price the Grand Exchange. Host a stream like OBS. Licence stills or icons for merch. Print official Jagex logos. Invent a live world report for every street. Fake a Live badge.
+            Run RuneScape. Host XDruid I. Reset a PIN. Sell gold. Write the patch. Price the Grand Exchange. Host a stream like OBS. Licence stills or icons for merch. Print official Jagex logos. Invent a live world report for every street. Fake a Live badge.
           </p>
         </section>
         <section>

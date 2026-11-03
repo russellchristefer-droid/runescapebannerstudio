@@ -2,7 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { BackLink } from "@/components/back-link";
 import { StillPhoto } from "@/components/still-photo";
-import { monsterById, monsterHuntLine, monsterKillLine, monsterSlayerLink, monsterStillLine, monsterStillSrc, monsterTaskLine, monsterWatchLine, monsterWash, isDragon, sisterMonster } from "@/lib/monsters";
+import { monsterById, monsterHuntLine, monsterKillLine, monsterSlayerLink, monsterSlayerReq, monsterStillLine, monsterStillSrc, monsterTaskLine, monsterWatchLine, monsterWash, isDragon, sisterMonster } from "@/lib/monsters";
 import { monsterLead, monsterLore } from "@/lib/monster-lore";
 import { UseOnBanner } from "@/components/use-on-banner";
 import { OfficialPulse } from "@/components/official-pulse";
@@ -35,7 +35,9 @@ function MonsterPage() {
           Bestiary · {row.slayer ? "Slayer" : "Monster"} · {game}
         </p>
         <h1 className="page-h1 site-title mt-1">{row.name}</h1>
-        {row.slayer ? <p className="slayer-badge">Slayer</p> : null}
+        {row.slayer ? (
+          <p className="slayer-badge">{monsterSlayerReq(row) ? `Slayer ${monsterSlayerReq(row)}` : "Slayer"}</p>
+        ) : null}
         <span className="mx-auto mt-2 block h-px w-24 bg-[#c4a35a]/80" aria-hidden="true" />
       </header>
       <main className="mx-auto max-w-3xl px-5 py-6 md:px-8">

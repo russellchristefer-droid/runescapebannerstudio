@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kali wrapper — clip bench. Not an exploit.
+# Kali wrapper — clip bench. Educational fan desk. Not an exploit. Not a bot.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 if ! command -v ffmpeg >/dev/null 2>&1; then

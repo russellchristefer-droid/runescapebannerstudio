@@ -1,4 +1,4 @@
-# Windows sidecar — still compositor. Requires Python 3 + Pillow.
+# Windows sidecar — still compositor. Educational fan desk. Not a bot. Requires Python 3 + Pillow.
 $ErrorActionPreference = "Stop"
 $py = Join-Path $PSScriptRoot "..\still_desk.py"
 $python = Get-Command python3 -ErrorAction SilentlyContinue

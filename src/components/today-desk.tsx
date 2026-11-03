@@ -118,6 +118,27 @@ export function TodayDesk() {
           </ul>
         </article>
       </div>
+      <p className="mx-auto mt-4 max-w-3xl text-xs leading-relaxed text-muted">
+        Desk read, 31 October 2026. The posts win if they move.{" "}
+        <a
+          className="text-parchment"
+          href="https://secure.runescape.com/m=news/old-school-roadmap?oldschool=1"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Old School roadmap (27 Oct)
+        </a>
+        : The Fractured Archive is out. Quest Month starts 3 November. Hardcore Worlds are dated 4 November.{" "}
+        <a
+          className="text-parchment"
+          href="https://www.jagex.com/news/runefest-2026-jagex-unveils-fourth-mmo-in-the-runescape-franchise-plus-runescape-reignited-old-school-menaphos-and-more-at-biggest-runefest-ever"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Jagex RuneFest note (5 Oct)
+        </a>
+        : RuneScape Reignited is dated 2 December. A fourth franchise game was announced and not named. Dragonwilds Luminance is dated for December.
+      </p>
     </section>
   );
 }

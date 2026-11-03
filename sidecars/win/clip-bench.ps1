@@ -1,4 +1,4 @@
-# Windows sidecar — clip bench. Requires Python 3 + ffmpeg on PATH.
+# Windows sidecar — clip bench. Educational fan desk. Not a bot. Requires Python 3 + ffmpeg on PATH.
 $ErrorActionPreference = "Stop"
 $py = Join-Path $PSScriptRoot "..\clip_bench.py"
 $python = Get-Command python3 -ErrorAction SilentlyContinue

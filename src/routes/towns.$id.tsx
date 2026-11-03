@@ -155,7 +155,7 @@ function StreetAndHour({ loc, wiki }: { loc: (typeof LOCATIONS)[number]; wiki?: 
   const game = loc.edition === "OSRS" ? "osrs" : "rs3";
   const bit = streetLine(loc.id, game, now);
   const notice = noticeFor(loc.id, game);
-  const citizen = citizenForSpeaker(loc.id, game, bit.speaker, now);
+  const citizen = citizenForSpeaker(loc.id, game, bit.speaker);
   const [headGone, setHeadGone] = useState(false);
   return (
     <>
@@ -165,11 +165,11 @@ function StreetAndHour({ loc, wiki }: { loc: (typeof LOCATIONS)[number]; wiki?: 
           <img
             src={citizen.src}
             alt=""
-            width={72}
-            height={72}
+            width={84}
+            height={84}
             loading="lazy"
             decoding="async"
-            className="h-[72px] w-[72px] shrink-0 object-contain object-bottom"
+            className="shrink-0"
             onError={() => setHeadGone(true)}
           />
         ) : null}

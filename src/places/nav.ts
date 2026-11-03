@@ -9,11 +9,12 @@ export const GAME_NAV = [
   ["/clan-wars", "Clan Wars"],
 ] as const;
 
-/** The product. Legal lives in the footer. */
+/** The product. The game itself stays at xdruidi.grok.me. */
 export const STUDIO_NAV = [
   ["/", "Banner desk"],
   ["/edit", "Clip bench"],
   ["/brief", "Brief"],
+  ["/legal", "Legal"],
 ] as const;
 
 /** Footer ask is Cash App. Keep /donate as the same line. */

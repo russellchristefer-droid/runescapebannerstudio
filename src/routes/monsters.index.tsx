@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { BackLink } from "@/components/back-link";
 import { PlaceCard, PlaceGrid } from "@/components/place-card";
-import { MONSTERS, isDragon, monsterStillLine, monsterStillSrc, monsterWash } from "@/lib/monsters";
+import { MONSTERS, isDragon, monsterSlayerReq, monsterStillLine, monsterStillSrc, monsterWash } from "@/lib/monsters";
 import { familyLore } from "@/lib/monster-lore";
 import { pageMeta } from "@/lib/page-title";
 import type { Edition } from "@/lib/locations";
@@ -166,7 +166,11 @@ function GameBlock({ id, title, edition, rows }: { id: string; title: string; ed
                   params={{ id: row.id }}
                   src={monsterStillSrc(row)}
                   name={row.name}
-                  kind={row.slayer ? "Slayer" : "Monster"}
+                  kind={(() => {
+                    if (!row.slayer) return "Monster";
+                    const req = monsterSlayerReq(row);
+                    return req != null ? `Slayer ${req}` : "Slayer";
+                  })()}
                   game={title}
                   caption={monsterStillLine(row)}
                   wash={monsterWash(row)}

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Clip bench — one-file Python sidecar.
 
-Not the website editor. The live bench stays in the browser.
+Educational fan desk. Not a school. Not a bot. Not the website editor.
+Studio for XDruid I [Alpha]. The game is not in this file.
 
   python3 clip_bench.py public/media/poh.mp4 --in 0 --out 3 --write clip.mp4
   python3 clip_bench.py clip.mp4 --size 9:16 --pack balanced --write clip.mp4
   python3 clip_bench.py clip.mp4 --still public/Falador.jpg --write clip.mp4
+  python3 clip_bench.py clip.mp4 --banner banner-desk.jpg --banner-pos lower --write clip.mp4
 
 Writes H.264 + AAC MP4 (TikTok / Twitch / X). Needs ffmpeg on PATH.
 Picks a hardware encoder when ffmpeg has one (NVENC, QSV, AMF, VideoToolbox), else libx264.
@@ -55,12 +57,9 @@ def even(n: int) -> int:
 
 
 def export_box(chip_w: int, chip_h: int, src_w: int, src_h: int) -> tuple[int, int]:
-    cw, ch = even(chip_w), even(chip_h)
-    sw, sh = max(16, src_w), max(16, src_h)
-    if sw >= cw or sh >= ch:
-        return cw, ch
-    scale = min(sw / cw, sh / ch)
-    return even(max(16, round(cw * scale))), even(max(16, round(ch * scale)))
+    """Encode at the crop. Cover-scale the source into it, same as the website bench."""
+    del src_w, src_h
+    return even(chip_w), even(chip_h)
 
 
 def bitrate_for(pack: str) -> tuple[str, str]:
@@ -92,9 +91,10 @@ def pick_h264(bin_: str, want: str = "auto") -> str:
     return "libx264"
 
 
-def video_args(encoder: str, pack: str) -> list[str]:
+def video_args(encoder: str, pack: str, fps: int) -> list[str]:
     rate, _audio = bitrate_for(pack)
-    tail = ["-pix_fmt", "yuv420p", "-r", "30", "-g", "60", "-b:v", rate, "-maxrate", rate, "-bufsize", str(int(float(rate.replace("M", "")) * 2)) + "M"]
+    gop = max(2, fps * 2)
+    tail = ["-pix_fmt", "yuv420p", "-r", str(fps), "-g", str(gop), "-b:v", rate, "-maxrate", rate, "-bufsize", str(int(float(rate.replace("M", "")) * 2)) + "M"]
     if encoder == "h264_nvenc":
         return [
             "-c:v",
@@ -130,6 +130,74 @@ def video_args(encoder: str, pack: str) -> list[str]:
         "4.0",
         *tail,
     ]
+
+
+def snap_fps(raw: float) -> int:
+    if raw >= 50:
+        return 60
+    if raw >= 40:
+        return 48
+    if raw >= 28:
+        return 30
+    if raw >= 22:
+        return 24
+    return 30
+
+
+def probe_fps(src: Path) -> int:
+    probe = shutil.which("ffprobe")
+    if not probe:
+        return 30
+    run = subprocess.run(
+        [
+            probe,
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "stream=avg_frame_rate",
+            "-of",
+            "csv=p=0",
+            str(src),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    raw = (run.stdout or "").strip()
+    if run.returncode != 0 or not raw or raw == "0/0":
+        return 30
+    try:
+        num, den = raw.split("/") if "/" in raw else (raw, "1")
+        rate = float(num) / max(1.0, float(den))
+    except ValueError:
+        return 30
+    return snap_fps(rate)
+
+
+def banner_box(frame_w: int, frame_h: int, img_w: int, img_h: int, pos: str) -> tuple[int, int, int, int]:
+    """Same dock as the website desk banner. Same-ratio plates fill the frame."""
+    aspect = max(0.25, img_w / max(1, img_h))
+    frame_aspect = frame_w / max(1, frame_h)
+    if abs(frame_aspect - aspect) / aspect < 0.12:
+        return 0, 0, frame_w, frame_h
+    portrait = frame_h > frame_w
+    square = abs(frame_w - frame_h) / max(1, frame_w) < 0.04
+    max_frac = 0.28 if portrait else 0.34 if square else 0.5 if frame_h <= 480 else 0.3
+    max_h = round(frame_h * max_frac)
+    w = frame_w
+    h = round(frame_w / aspect)
+    if h > max_h:
+        h = max_h
+        w = round(h * aspect)
+    if w >= frame_w * 0.9:
+        w = frame_w
+        h = min(max_h, round(frame_w / aspect))
+    w = even(max(16, w))
+    h = even(max(16, h))
+    x = max(0, (frame_w - w) // 2)
+    y = 0 if pos == "top" else max(0, frame_h - h)
+    return x, y, w, h
 
 
 def probe_size(src: Path) -> tuple[int, int]:
@@ -174,6 +242,8 @@ def trim(
     encoder: str = "auto",
     still: Path | None = None,
     pack: str = "balanced",
+    banner: Path | None = None,
+    banner_pos: str = "lower",
 ) -> int:
     bin_ = ffmpeg_bin()
     if not bin_:
@@ -189,13 +259,14 @@ def trim(
         pair = SIZES.get(size_id) or SIZES["9:16"]
         w, h = export_box(pair[0], pair[1], src_w, src_h)
     span = max(0.05, out_t - in_t)
+    fps = probe_fps(src)
     if out.suffix.lower() not in {".mp4", ".m4v"}:
         out = out.with_suffix(".mp4")
     vf = [
         f"scale={w}:{h}:force_original_aspect_ratio=increase",
         f"crop={w}:{h}",
         "format=yuv420p",
-        "fps=30",
+        f"fps={fps}",
     ]
     if fade_in > 0:
         vf.append(f"fade=t=in:st=0:d={fade_in}")
@@ -231,30 +302,50 @@ def trim(
         if mute:
             cmd += ["-f", "lavfi", "-t", f"{span:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
         still_idx: int | None = None
+        banner_idx: int | None = None
+        next_idx = 2 if mute else 1
         if still:
             if not still.is_file():
                 print(f"No still at {still}", file=sys.stderr)
                 return 1
             cmd += ["-loop", "1", "-t", f"{span:.3f}", "-i", str(still)]
-            still_idx = 2 if mute else 1
-        if still_idx is not None:
+            still_idx = next_idx
+            next_idx += 1
+        bx = by = bw = bh = 0
+        if banner:
+            if not banner.is_file():
+                print(f"No banner at {banner}", file=sys.stderr)
+                return 1
+            bw_img, bh_img = probe_size(banner)
+            bx, by, bw, bh = banner_box(w, h, bw_img, bh_img, banner_pos)
+            cmd += ["-loop", "1", "-t", f"{span:.3f}", "-i", str(banner)]
+            banner_idx = next_idx
+        if still_idx is not None or banner_idx is not None:
             chain = ",".join(vf)
-            fc = (
-                f"[0:v]{chain}[base];"
-                f"[{still_idx}:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}[st];"
-                f"[base][st]overlay=0:0[vout]"
-            )
-            cmd += ["-filter_complex", fc, "-map", "[vout]"]
+            parts = [f"[0:v]{chain}[base]"]
+            last = "base"
+            if still_idx is not None:
+                parts.append(
+                    f"[{still_idx}:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}[st]"
+                )
+                parts.append(f"[{last}][st]overlay=0:0[withstill]")
+                last = "withstill"
+            if banner_idx is not None:
+                parts.append(f"[{banner_idx}:v]scale={bw}:{bh}[bn]")
+                parts.append(f"[{last}][bn]overlay={bx}:{by}:format=auto[vout]")
+            else:
+                parts.append(f"[{last}]format=yuv420p[vout]")
+            cmd += ["-filter_complex", ";".join(parts), "-map", "[vout]"]
             if mute:
                 cmd += ["-map", "1:a"]
             else:
                 cmd += ["-map", "0:a?"]
-            cmd += video_args(enc, pack)
+            cmd += video_args(enc, pack, fps)
         else:
             cmd += [
                 "-vf",
                 ",".join(vf),
-                *video_args(enc, pack),
+                *video_args(enc, pack, fps),
             ]
         if not mute:
             af = []
@@ -295,7 +386,7 @@ def trim(
     else:
         print(last_err, file=sys.stderr)
         return 1
-    print(f"Wrote {out} ({w}x{h}, {used}, {pack} VBR)")
+    print(f"Wrote {out} ({w}x{h}, {used}, {pack} VBR, {fps}fps)")
     return 0
 
 
@@ -311,7 +402,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fade-in", type=float, default=0.0)
     p.add_argument("--fade-out", type=float, default=0.0)
     p.add_argument("--gain", type=float, default=1.0, help="Linear gain 0–2")
-    p.add_argument("--still", type=Path, default=None, help="Photo to cover-crop onto the frame (like Upload still)")
+    p.add_argument("--still", type=Path, default=None, help="Photo to cover-crop onto the whole frame (Upload still)")
+    p.add_argument("--banner", type=Path, default=None, help="Desk JPEG. Docks as a strip unless the ratios match.")
+    p.add_argument("--banner-pos", default="lower", choices=["top", "lower"])
     p.add_argument(
         "--encoder",
         default="auto",
@@ -334,6 +427,8 @@ def main(argv: list[str] | None = None) -> int:
         args.encoder,
         args.still,
         args.pack,
+        args.banner,
+        args.banner_pos,
     )
 
 

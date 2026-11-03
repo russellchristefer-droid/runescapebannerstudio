@@ -18,4 +18,4 @@ sidecars/kali/still-compositor.sh --still public/Falador.jpg --name Christefer
 sidecars/kali/clip-bench.sh public/media/poh.mp4 --in 0 --out 3 --mute
 ```
 
-RuneScape® and Old School RuneScape® are trademarks of Jagex Limited.
+RuneScape® and Old School RuneScape® are trademarks of Jagex Limited. Educational fan desk. Not a school. Not attack tooling. Not a bot. Studio for XDruid I [Alpha]. The game is not in these files.

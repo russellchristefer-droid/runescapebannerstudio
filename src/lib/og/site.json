@@ -1,8 +1,8 @@
 {
   "title": "RuneScape Banner Studio",
-  "description": "Fan desk for Twitch 1200×480 plates and local 9:16 clips. Not a Jagex product.",
+  "description": "Fan desk for Twitch plates and local clips. Studio for XDruid I [Alpha], which is not hosted here. Not a Jagex product.",
   "card": "custom",
   "type": "x:game",
   "color": "050505",
-  "rev": "20260923b"
+  "rev": "20261026"
 }

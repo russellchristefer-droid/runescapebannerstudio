@@ -34,7 +34,7 @@ export function PlaceCard({
   params: { id: string } | { god: string };
   src?: string;
   name: string;
-  kind: "Town" | "Boss" | "God" | "Monster" | "Slayer";
+  kind: "Town" | "Boss" | "God" | "Monster" | "Slayer" | `Slayer ${number}`;
   game: string;
   god?: string;
   region?: string;

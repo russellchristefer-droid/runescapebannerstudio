@@ -228,8 +228,8 @@ function ChroniclePage() {
         <section>
           <h2 className="mb-2 text-sm font-semibold text-parchment">The house around the two games</h2>
           <p>
-            RuneFest is a public door that is not a patch. 2026 is booked for the NEC. The
-            stream is the cheap seat. Tickets and the hour live on the official event account.
+            RuneFest is a public door that is not a patch. The 2026 gathering has been held.
+            The official post keeps the hour. This desk does not sell tickets.
           </p>
           <p className="mt-2">
             <a href="https://dragonwilds.runescape.com/" className="text-parchment" target="_blank" rel="noopener noreferrer">

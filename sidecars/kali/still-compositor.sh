@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kali wrapper — still compositor. Not an exploit.
+# Kali wrapper — still compositor. Educational fan desk. Not an exploit. Not a bot.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 if ! python3 -c "from PIL import Image" >/dev/null 2>&1; then

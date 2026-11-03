@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """RuneScape Banner Studio — one-file Python sidecar.
 
-Not the website. The site stays Node 22 + Vite.
+Educational fan desk. Not a school. Not a bot. Not the website.
+Studio for XDruid I [Alpha]. The game is not in this file.
+The site stays Node 22 + Vite.
 This file only:
   python banner_studio.py serve     local static look at public/
-  python banner_studio.py compose   write a 1200x480 JPEG (needs Pillow)
+  python banner_studio.py compose   write a 1200x480 JPEG in RS Chat Bold (needs Pillow)
 
 Stdlib for serve. Pillow is optional and only for compose.
 """
@@ -15,7 +17,6 @@ import argparse
 import http.server
 import os
 import socketserver
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,42 +47,11 @@ def serve(host: str, port: int) -> None:
 
 def compose(still: Path, name: str, out: Path, width: int, height: int) -> int:
     try:
-        from PIL import Image, ImageDraw, ImageFont
+        from still_desk import compose as paint
     except ImportError:
-        print("compose needs Pillow:  python3 -m pip install pillow", file=sys.stderr)
-        return 2
-    if not still.is_file():
-        print(f"No still at {still}", file=sys.stderr)
-        return 1
-    src = Image.open(still).convert("RGB")
-    sw, sh = src.size
-    dst_ratio = width / max(1, height)
-    src_ratio = sw / max(1, sh)
-    if src_ratio > dst_ratio:
-        tw = int(sh * dst_ratio)
-        sx = (sw - tw) // 2
-        crop = src.crop((sx, 0, sx + tw, sh))
-    else:
-        th = int(sw / dst_ratio)
-        sy = (sh - th) // 2
-        crop = src.crop((0, sy, sw, sy + th))
-    plate = crop.resize((width, height), Image.Resampling.LANCZOS)
-    draw = ImageDraw.Draw(plate)
-    label = (name or "").strip()[:12]
-    if label:
-        size = 36 if height <= 480 else 44
-        try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
-        except OSError:
-            font = ImageFont.load_default()
-        x, y = 36, 24
-        for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2), (-2, -2), (2, 2)):
-            draw.text((x + dx, y + dy), label, font=font, fill=(0, 0, 0))
-        draw.text((x, y), label, font=font, fill=(255, 255, 0))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    plate.save(out, "JPEG", quality=96)
-    print(f"Wrote {out} ({width}x{height})")
-    return 0
+        from sidecars.still_desk import compose as paint
+
+    return paint(still, name, out, "1200x480", [], width=width, height=height)
 
 
 def main(argv: list[str] | None = None) -> int:

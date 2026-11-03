@@ -277,6 +277,16 @@ h1.studio-wordmark {
   color: var(--color-faint);
 }
 
+.studio-legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.studio-legal a:hover,
+.studio-legal a:focus-visible {
+  color: var(--color-parchment);
+}
+
 .rs-yellow-title {
   color: var(--color-fg);
   font-family: Cinzel, "Source Serif 4", Palatino, serif;
@@ -1573,12 +1583,19 @@ a.skill-link:focus-visible {
   box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(196, 163, 90, 0.12), 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 .town-page figure.street {
-  background: #14151c;
+  background: transparent;
+  align-items: center;
 }
 .town-page figure.street img {
-  background: #14151c;
+  width: 84px;
+  height: 84px;
+  padding: 6px;
   object-fit: contain;
-  object-position: bottom;
+  object-position: center;
+  background: #0c0d12;
+  border: 1px solid var(--town-line, #c4a35a);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #000, 0 8px 18px rgba(0, 0, 0, 0.35);
 }
 .town-page h1.site-title,
 .town-page h1.site-title:hover {
@@ -1775,3 +1792,140 @@ a.skill-link:focus-visible {
     height: 24px;
   }
 }
+
+/* Legal exhibit C — whole chart first, zoom stops at the still's own pixels. */
+.legal-map-break {
+  width: calc(100vw - 2.5rem);
+  margin-left: calc(50% - (50vw - 1.25rem));
+}
+
+.legal-map {
+  margin: 1.25rem 0 0;
+  border: 2px solid var(--color-parchment);
+  background: #070605;
+  color: #fff6df;
+}
+
+.legal-map-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #fff6df;
+}
+
+.legal-map-cap strong {
+  font-family: Cinzel, "Source Serif 4", Palatino, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #fff6df;
+}
+
+.legal-map-mark {
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-parchment);
+}
+
+.legal-map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem 0.75rem;
+}
+
+.legal-map button {
+  min-height: 48px;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid var(--color-parchment);
+  background: #14110c;
+  color: #fff6df;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.legal-map button:hover,
+.legal-map button:focus-visible {
+  background: var(--color-parchment);
+  color: #140f08;
+}
+
+.legal-map-range {
+  flex: 1 1 10rem;
+  min-width: 8rem;
+  height: 48px;
+  accent-color: var(--color-parchment);
+  cursor: pointer;
+}
+
+.legal-map-pct {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: #fff6df;
+}
+
+.legal-map-view {
+  overflow: auto;
+  background: #fff;
+  border-top: 2px solid var(--color-parchment);
+  border-bottom: 2px solid var(--color-parchment);
+  cursor: zoom-in;
+  touch-action: pan-x pan-y;
+  scrollbar-color: #c4a35a #1a140c;
+  scrollbar-width: auto;
+}
+
+.legal-map-view.is-zoomed {
+  height: min(78dvh, 44rem);
+  cursor: grab;
+}
+
+.legal-map-view.is-grabbing {
+  cursor: grabbing;
+}
+
+.legal-map-view::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+
+.legal-map-view::-webkit-scrollbar-thumb {
+  background: #c4a35a;
+  border: 3px solid #1a140c;
+}
+
+.legal-map-view::-webkit-scrollbar-corner {
+  background: #1a140c;
+}
+
+.legal-map-view img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+.legal-map-open {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #fff6df;
+}
+
+.legal-map-open a {
+  color: #fff6df;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+

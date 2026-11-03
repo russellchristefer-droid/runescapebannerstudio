@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Node sidecar for the still compositor.
+ * Node sidecar for the still compositor. Educational fan desk. Not a bot.
  * Calls sidecars/still_desk.py so the JPEG matches the Python bench.
  */
 import { spawnSync } from "node:child_process";

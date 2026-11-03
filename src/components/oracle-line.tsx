@@ -24,11 +24,19 @@ export function OracleLine({
       <figure className="bob mx-auto flex w-full max-w-xl items-center justify-center gap-4 px-3">
         <BobPic id="bob-wotd" edition={game} />
         <div className="min-w-0 flex-1 text-center">
-          <p className="bob-word text-sm leading-snug text-parchment/80">
+          <p className="bob-word text-sm leading-snug text-parchment/80" suppressHydrationWarning>
             <span className="mr-1 text-[11px] text-muted">Bob teaches</span>
-            <strong className="font-semibold text-parchment">{word.t}</strong>
-            <span className="text-muted"> ({word.p})</span>
-            <span style={{ fontFamily: "Fondamento, serif" }}> — {word.g}</span>
+            <strong className="font-semibold text-parchment" suppressHydrationWarning>
+              {word.t}
+            </strong>
+            <span className="text-muted" suppressHydrationWarning>
+              {" "}
+              ({word.p})
+            </span>
+            <span style={{ fontFamily: "Fondamento, serif" }} suppressHydrationWarning>
+              {" "}
+              — {word.g}
+            </span>
           </p>
         </div>
       </figure>

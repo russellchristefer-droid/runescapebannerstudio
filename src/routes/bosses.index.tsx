@@ -50,7 +50,7 @@ const HALLS: { title: string; line: string; ids: string[] }[] = [
   },
   {
     title: "Raids",
-    line: "Chambers, Theatre, Tombs. RuneScape raids stay on this sheet.",
+    line: "Chambers, Theatre, Tombs. The Fractured Archive is out (20 Oct 2026, Chasm of Tears). No still on this desk. The wiki keeps the method.",
     ids: ["cox", "tob", "toa", "vorago", "solak", "bm", "yaka", "sanctum"],
   },
   {
@@ -98,6 +98,16 @@ function BossIndex() {
         <h1 className="page-h1 mt-1">Bosses</h1>
         <p className="mt-2 max-w-2xl text-center text-sm text-muted">
           Two clients. Same card. God Wars is a hall, not a footnote. A fight without a still is not on this page.
+          The Fractured Archive is the fourth Old School raid. It stays off this sheet until a still is sourced.{" "}
+          <a
+            className="text-parchment"
+            href="https://oldschool.runescape.wiki/w/The_Fractured_Archive"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Wiki
+          </a>
+          .
         </p>
         <span className="mx-auto mt-2 block h-px w-24 bg-[#8a3030]" aria-hidden="true" />
         <div className="mt-3">

@@ -7,6 +7,10 @@ export const PATCH_LINKS = [
         href: "https://secure.runescape.com/m=news/archive?oldschool=1",
       },
       {
+        label: "Roadmap, 27 October 2026",
+        href: "https://secure.runescape.com/m=news/old-school-roadmap?oldschool=1",
+      },
+      {
         label: "OSRS Wiki updates",
         href: "https://oldschool.runescape.wiki/w/Update",
       },
@@ -18,6 +22,10 @@ export const PATCH_LINKS = [
       {
         label: "Official RuneScape news",
         href: "https://secure.runescape.com/m=news/list?cat=1&page=1",
+      },
+      {
+        label: "RuneFest 2026 note, 5 October",
+        href: "https://www.jagex.com/news/runefest-2026-jagex-unveils-fourth-mmo-in-the-runescape-franchise-plus-runescape-reignited-old-school-menaphos-and-more-at-biggest-runefest-ever",
       },
       {
         label: "RuneScape Wiki updates",

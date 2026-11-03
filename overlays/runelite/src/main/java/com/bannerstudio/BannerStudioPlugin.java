@@ -16,7 +16,7 @@ import net.runelite.client.ui.overlay.OverlayManager;
 
 @PluginDescriptor(
 	name = "Banner Studio",
-	description = "Sidebar: open the banner desk, pick a local JPEG overlay. Not a bot.",
+	description = "Educational fan desk. Open the banner desk, pick a local JPEG overlay. Not a bot. Not the game.",
 	tags = {"banner", "stream", "overlay"}
 )
 public class BannerStudioPlugin extends Plugin

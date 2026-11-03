@@ -2,6 +2,8 @@
 
 RuneScape®, Old School RuneScape®, and Jagex® are registered trademarks of Jagex Limited. These are downloadable apps. The website is separate.
 
+Educational fan desk. Not a school. Not a bot. Studio for XDruid I [Alpha]. The game is not in these files. Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.
+
 ## Still compositor
 
 | Client | Add |

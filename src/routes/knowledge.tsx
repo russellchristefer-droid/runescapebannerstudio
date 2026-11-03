@@ -28,7 +28,17 @@ function KnowledgePage() {
           <h2 className="mb-3 text-sm tracking-[0.16em] text-parchment">Clients</h2>
           <p className="mb-3 text-xs text-muted">
             Jagex Launcher is official. RuneLite and Alt1 are third-party. Official rules
-            win. They do not click.
+            win. They do not click. Jagex has said a full move to Jagex Accounts is aimed at
+            late 2026. The June notice has no firm day.{" "}
+            <a
+              className="text-parchment"
+              href="https://oldschool.runescape.wiki/w/Update:The_Full_Transition_to_Jagex_Accounts"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Wiki
+            </a>
+            .
           </p>
           <List sites={clients} />
         </section>

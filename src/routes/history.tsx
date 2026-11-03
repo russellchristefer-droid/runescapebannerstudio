@@ -317,6 +317,23 @@ function HistoryPage() {
                 Myths' Guild
               </a>
               . Name opens the winning film when we have it, or their public channel. Artists without a film stay on the awards page.
+              2026 names are on the shelf. The film opens when we have it.{" "}
+              <a
+                href="https://secure.runescape.com/m=news/golden-gnomes-2026-winners?oldschool=1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Old School 2026
+              </a>
+              {" · "}
+              <a
+                href="https://secure.runescape.com/m=news/winners-of-the-2026-runescape-golden-gnomes"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                RuneScape 2026
+              </a>
+              . Charity champions stay on those posts. They were not named one by one.
             </p>
           </aside>
 
