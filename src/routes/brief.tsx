@@ -92,7 +92,7 @@ function BriefPage() {
               Alt1 and RuneLite sidecars live on GitHub only. Still compositor and clip bench are separate add-app / sideload plugins. They do not click. They are not Plugin Hub. Marks stay Jagex's.
             </li>
             <li>
-              <In to="/legal">Legal</In> — educational fan desk. Fan Content Policy for the desk only. XDruid I [Alpha] is the studio’s original game, played at xdruidi.grok.me on a desktop browser. This desk does not host it. Public source: russellchristefer-droid/XDruidI--ALPHA-PUBLIC. Operator: Christefer Lee Russell-Barnett. Legal correspondence: John Kiriakou. Product manager: Tory Voight. Co-founder: Lynn Everett. <In to="/donate">Donate</In> — optional Cash App tip. Not Jagex. Not a guild bank.
+              <In to="/legal">Legal</In> — educational fan desk. Fan Content Policy for the desk only. XDruid I [Alpha] is the studio’s original game, played at xdruidi.grok.me on a desktop browser. This desk does not host it. Public source: russellchristefer-droid/XDruidI--ALPHA-PUBLIC. Company: XDruid-I ALPHA LLC. Member: Christefer Lee Russell-Barnett. Legal correspondence: John Kiriakou. Product manager: Tory Voight. Co-founder: Lynn Everett. <In to="/donate">Donate</In> — optional Cash App tip. Not Jagex. Not a guild bank.
             </li>
           </ul>
         </section>

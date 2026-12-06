@@ -4,7 +4,7 @@ import { BackLink } from "@/components/back-link";
 import { NetworkMap } from "./network-map";
 
 /** Bump when a Public record still is replaced so phones drop the old file. */
-const RECORD = "20261026b";
+const RECORD = "20261205a";
 
 export function LegalPage() {
   return (
@@ -19,7 +19,7 @@ export function LegalPage() {
         >
           <h1 className="page-h1 m-0 text-left">Legal</h1>
           <p className="mt-2 text-xs tracking-[0.08em] text-[#c4a35a]">
-            RuneScape Banner Studio · XDruid I [Alpha] · runescapebannerstudio.grok.me
+            RuneScape Banner Studio · XDruid-I ALPHA LLC · XDruid I [Alpha]
           </p>
           <p className="mt-1 text-xs text-faint">Effective 31 October 2026</p>
           <p className="mt-4 text-sm text-muted">
@@ -41,10 +41,12 @@ export function LegalPage() {
 
           <Clause id="operator" n="1" title="Operator">
             <p>
-              The <Term>Operator</Term> of the <Term>Studio</Term> is Christefer Lee Russell-Barnett.
+              The <Term>Operator</Term> of the <Term>Studio</Term> is <Term>XDruid-I ALPHA LLC</Term>.
+              Christefer Lee Russell-Barnett is the member who runs this desk.
               The Studio operates this desk and develops XDruid I [Alpha]. The game is not served from this origin.
             </p>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              <Fact label="Company">XDruid-I ALPHA LLC</Fact>
               <Fact label="Mail (takedown)">
                 <a className="font-semibold text-parchment" href="mailto:russell.christefer@gmail.com">
                   russell.christefer@gmail.com
@@ -156,8 +158,8 @@ export function LegalPage() {
             </p>
             <p className="mt-3 text-xs text-faint">
               These are the people. Mail to them is studio correspondence. This notice does not state a law firm or a
-              retainer. Original work, assets, and code of XDruid I [Alpha] and the Studio tools are © 2026 Christefer
-              Lee Russell-Barnett / RuneScape Banner Studio. All rights reserved where applicable.
+              retainer. Original work, assets, and code of XDruid I [Alpha] and the Studio tools are © 2026 XDruid-I
+              ALPHA LLC. All rights reserved where applicable.
             </p>
           </Clause>
 
@@ -627,6 +629,28 @@ export function LegalPage() {
                     className="h-auto w-full max-w-full"
                   />
                 </a>
+              </Exhibit>
+            </div>
+
+            <div className="mt-4 grid gap-4">
+              <Exhibit
+                mark="M"
+                caption="Operator phone clip. File date 16 June 2026. A still of Donald J. Trump with a voice track laid over it. Controls only — no autoplay. The picture does not identify the voice."
+              >
+                <video
+                  className="mx-auto w-full max-w-sm bg-black"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={`/legal/trump-still-voice-2026.jpg?v=${RECORD}`}
+                  src={`/legal/trump-still-voice-2026.mp4?v=${RECORD}`}
+                >
+                  Your browser cannot play this clip.{" "}
+                  <a className="text-parchment" href={`/legal/trump-still-voice-2026.mp4?v=${RECORD}`}>
+                    Download the file
+                  </a>
+                  .
+                </video>
               </Exhibit>
             </div>
           </section>

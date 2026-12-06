@@ -125,6 +125,7 @@ export function SiteHeader({
             ))}
           </div>
           <p className="studio-legal">Not a Jagex product</p>
+          <p className="studio-legal">XDruid-I ALPHA LLC</p>
           <p className="studio-legal">
             <a href="https://xdruidi.grok.me/" target="_blank" rel="noopener noreferrer">
               Studio for XDruid I

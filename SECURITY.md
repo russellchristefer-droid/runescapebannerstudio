@@ -14,7 +14,8 @@ The colours below are Old School partyhats — the same inventory icons from the
 | ![Red partyhat](docs/partyhats/red-partyhat.png) Red | Assume someone will poke the desk. No token on the JPEG. |
 | ![Black partyhat](docs/partyhats/black-partyhat.png) Black | Out of scope. If you wanted that, this is the wrong repo. |
 
-Operator: Christefer Lee Russell-Barnett · russell.christefer@gmail.com
+Company: XDruid-I ALPHA LLC
+Member: Christefer Lee Russell-Barnett · russell.christefer@gmail.com
 
 A security mail and a rights-holder take-down use the same address. Do not send a Bank PIN. Do not attach a token.
 
