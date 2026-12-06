@@ -36,4 +36,4 @@ Node and PowerShell call the Python benches so the file on disk is the same. The
 
 RuneScape®, Old School RuneScape®, and Jagex® are trademarks of Jagex Limited. These files are not Jagex products.
 
-Educational fan desk. Not a school. Not a bot. XDruid-I ALPHA LLC. Studio for XDruid I [Alpha]. The game is not in these files. Same Fan Content Policy line as [NOTICE](../NOTICE). Credits a client author would expect: [overlays/CREDITS.md](../overlays/CREDITS.md).
+Educational fan desk. Not a school. Not a bot. © 2026 XDruid-I ALPHA LLC. Patent pending. XDruid I™. Studio for XDruid I [Alpha]. The game is not in these files. Same Fan Content Policy line as [NOTICE](../NOTICE). Credits a client author would expect: [overlays/CREDITS.md](../overlays/CREDITS.md).

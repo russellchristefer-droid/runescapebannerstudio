@@ -4,7 +4,7 @@ import { BackLink } from "@/components/back-link";
 import { NetworkMap } from "./network-map";
 
 /** Bump when a Public record still is replaced so phones drop the old file. */
-const RECORD = "20261205a";
+const RECORD = "20261205b";
 
 export function LegalPage() {
   return (
@@ -21,22 +21,23 @@ export function LegalPage() {
           <p className="mt-2 text-xs tracking-[0.08em] text-[#c4a35a]">
             RuneScape Banner Studio · XDruid-I ALPHA LLC · XDruid I [Alpha]
           </p>
-          <p className="mt-1 text-xs text-faint">Effective 31 October 2026</p>
+          <p className="mt-1 text-xs text-faint">Effective 5 December 2026</p>
           <p className="mt-4 text-sm text-muted">
             This page is a notice for an educational fan desk. It is not a contract for hire and not legal advice.
           </p>
 
           <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-base text-parchment">
             <a href="#operator">1. Operator</a>
-            <a href="#nature">2. Nature</a>
-            <a href="#xdruid">3. XDruid I</a>
-            <a href="#jagex">4. Jagex</a>
-            <a href="#marks">5. Marks</a>
-            <a href="#data">6. Data</a>
-            <a href="#warranty">7. Warranty</a>
-            <a href="#liability">8. Liability</a>
-            <a href="#takedown">9. Takedown</a>
-            <a href="#record">10. Exhibits</a>
+            <a href="#company">2. Company</a>
+            <a href="#nature">3. Nature</a>
+            <a href="#xdruid">4. XDruid I</a>
+            <a href="#jagex">5. Jagex</a>
+            <a href="#marks">6. Marks</a>
+            <a href="#data">7. Data</a>
+            <a href="#warranty">8. Warranty</a>
+            <a href="#liability">9. Liability</a>
+            <a href="#takedown">10. Takedown</a>
+            <a href="#record">11. Exhibits</a>
           </nav>
 
           <Clause id="operator" n="1" title="Operator">
@@ -158,12 +159,52 @@ export function LegalPage() {
             </p>
             <p className="mt-3 text-xs text-faint">
               These are the people. Mail to them is studio correspondence. This notice does not state a law firm or a
-              retainer. Original work, assets, and code of XDruid I [Alpha] and the Studio tools are © 2026 XDruid-I
-              ALPHA LLC. All rights reserved where applicable.
+              retainer. John Kiriakou is not described here as counsel of record, and this page is not a pleading.
             </p>
           </Clause>
 
-          <Clause id="nature" n="2" title="Nature of the service">
+          <Clause id="company" n="2" title="Company and reserved rights">
+            <p>
+              <Term>XDruid-I ALPHA LLC</Term> is the company. Christefer Lee Russell-Barnett is its member and the person
+              who runs this desk. The company is a limited liability company. The formation the member relies on is a
+              Michigan filing, not a sentence on a website. This page does not reprint an entity number, an employer
+              identification number, a registered-office address, or a certificate of good standing. Those records stay
+              off a public fan desk. A reader who needs the state file asks the State of Michigan, not this origin.
+            </p>
+            <p className="mt-3">
+              Original code, original prose, original game art, and original design of the Studio tools and of XDruid I
+              [Alpha] are claimed by XDruid-I ALPHA LLC. © 2026 XDruid-I ALPHA LLC. All rights reserved. Copyright in a
+              fixed original work arises under 17 U.S.C. § 102. This notice is not a copyright registration, and it does
+              not claim the benefits that only a registration gives.
+            </p>
+            <p className="mt-3">
+              <Term>XDruid I</Term>™ and <Term>XDruid-I ALPHA</Term>™ are marks used by the company for the original game
+              and the studio. The circle-R symbol is not used on this page. A circle-R is for a mark with a federal
+              registration on the Principal Register. No registration number is printed here. If a registration later
+              issues, the registration is the record, not this sentence. Jagex® marks in clause 5 are not these marks.
+            </p>
+            <p className="mt-3">
+              Patent pending. The company marks patent pending on original systems of XDruid I [Alpha], including
+              systems for an autonomously developing two-dimensional game. No United States patent has issued. This
+              sentence is not a patent number, not a claim chart, and not a licence. An application number is not
+              printed on this desk, because this desk does not publish prosecution files. “Patent pending” is not the
+              word “patented.” A pending application, if one is on file, gives no right to exclude until a patent
+              issues. 35 U.S.C. § 292 is the false-marking statute. This page does not invent a serial number to look
+              more official.
+            </p>
+            <p className="mt-3">
+              All rights not expressly granted are reserved. Nothing on this origin assigns the company’s copyright,
+              trademark, or patent claim to a reader, a player, or a contributor. A tip is not a purchase of those
+              rights. The Jagex Fan Content Policy covers identification use of Jagex material on this desk. It does not
+              cover the company’s original game, and it is not a licence from the company.
+            </p>
+            <p className="mt-3 text-xs text-faint">
+              This clause is the company’s notice. It is not a law firm’s opinion, not legal advice, and not a statement
+              that a court has ruled on any of it.
+            </p>
+          </Clause>
+
+          <Clause id="nature" n="3" title="Nature of the service">
             <p>
               This origin is an educational fan desk. It teaches identification: a town, a god, a boss, a skill, a
               plate size, and how a local clip is cut. The notes are drawn from public pages so a reader can learn the
@@ -192,7 +233,7 @@ export function LegalPage() {
             </p>
           </Clause>
 
-          <Clause id="xdruid" n="3" title="XDruid I [Alpha]">
+          <Clause id="xdruid" n="4" title="XDruid I [Alpha]">
             <p>
               XDruid I [Alpha] is the Studio’s original game. The public name is XDruid I. The stage is Alpha.
               It is a SNES-style homestead for a desktop browser on a personal computer. A phone or a tablet is asked
@@ -232,7 +273,7 @@ export function LegalPage() {
               The fish and fishing-rod icons in the game are third-party pixel art. They are used only inside the game:
               the rod in the farmer’s hand, and the fish from the pond. They are not a standalone pack and are not offered
               for reuse. Do not extract them and redistribute them. Other original game art, code, and design stay with
-              the Operator / Studio.
+              XDruid-I ALPHA LLC. Patent pending, as stated in clause 2. No patent number is printed here.
             </p>
             <p className="mt-3">
               Security reports go to the repository owner in private. Do not post a working exploit in a public issue.
@@ -240,7 +281,7 @@ export function LegalPage() {
             </p>
           </Clause>
 
-          <Clause id="jagex" n="4" title="Jagex intellectual property">
+          <Clause id="jagex" n="5" title="Jagex intellectual property">
             <p>
               RuneScape®, Old School RuneScape®, RuneScape Classic, RuneScape: Dragonwilds™, Jagex®,
               Gielinor, skill icons, marks, partyhats, and in-game stills belong to Jagex Limited or
@@ -273,7 +314,7 @@ export function LegalPage() {
             </p>
           </Clause>
 
-          <Clause id="marks" n="5" title="Other marks">
+          <Clause id="marks" n="6" title="Other marks">
             <p>
               RuneLite (BSD-2-Clause) and Alt1 Toolkit are third-party tools. The Studio does not
               ship them. GitHub sidecars are fan add-ons: they do not click, they are not on Plugin
@@ -283,7 +324,7 @@ export function LegalPage() {
             </p>
           </Clause>
 
-          <Clause id="data" n="6" title="Data and exports">
+          <Clause id="data" n="7" title="Data and exports">
             <p>
               No account is required for the Banner Studio desk. Desk JPEGs and clip MP4s stay on the user’s device unless the
               user uploads them elsewhere. Do not export a Bank PIN.
@@ -302,21 +343,21 @@ export function LegalPage() {
             </p>
           </Clause>
 
-          <Clause id="warranty" n="7" title="Warranty">
+          <Clause id="warranty" n="8" title="Warranty">
             <p>
               THE STUDIO AND XDRUID I [ALPHA] ARE PROVIDED “AS IS”. The Operator makes no warranty of uptime, accuracy,
               fitness for a particular purpose, save compatibility, or income.
             </p>
           </Clause>
 
-          <Clause id="liability" n="8" title="Limitation of liability">
+          <Clause id="liability" n="9" title="Limitation of liability">
             <p>
               To the maximum extent permitted by law, the Operator is not liable for indirect or
               consequential loss arising from use of the free fan desk or the alpha game.
             </p>
           </Clause>
 
-          <Clause id="takedown" n="9" title="Takedown">
+          <Clause id="takedown" n="10" title="Takedown">
             <p>
               Desk notices:{" "}
               <a className="font-semibold text-parchment" href="mailto:russell.christefer@gmail.com">
@@ -344,7 +385,7 @@ export function LegalPage() {
 
           <section id="record" className="mt-8 border-t border-[#c4a35a]/40 pt-6">
             <h2 className="mb-1 font-serif text-2xl tracking-wide text-fg">
-              <span className="mr-2 font-serif text-sm text-[#c4a35a]">10.</span>
+              <span className="mr-2 font-serif text-sm text-[#c4a35a]">11.</span>
               Operator exhibits
             </h2>
             <p className="mb-4 text-base text-muted">

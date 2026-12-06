@@ -16,6 +16,7 @@ The colours below are Old School partyhats — the same inventory icons from the
 
 Company: XDruid-I ALPHA LLC
 Member: Christefer Lee Russell-Barnett · russell.christefer@gmail.com
+© 2026 XDruid-I ALPHA LLC. Patent pending. No application number is printed here.
 
 A security mail and a rights-holder take-down use the same address. Do not send a Bank PIN. Do not attach a token.
 

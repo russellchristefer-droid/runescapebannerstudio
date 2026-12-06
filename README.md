@@ -142,5 +142,5 @@ Index: [sidecars/README.md](https://github.com/russellchristefer-droid/runescape
 
 Stills are identification. RuneScape®, Old School RuneScape®, RuneScape: Dragonwilds™, and Jagex® are trademarks of Jagex Limited. Jagex owns the game art. Twitch®, YouTube®, and X belong to their owners. The Fan Content Policy is permission, not a sale — [Legal](https://runescapebannerstudio.grok.me/legal), [NOTICE](NOTICE), [CONTRIBUTING.md](CONTRIBUTING.md), [Jagex Fan Content Policy](https://legal.jagex.com/docs/policies/fan-content-policy).
 
-This README is not a licence to print official marks. [LICENSE](LICENSE) covers original studio code and prose only. Company: XDruid-I ALPHA LLC. Member: Christefer Lee Russell-Barnett.
+This README is not a licence to print official marks. [LICENSE](LICENSE) covers original studio code and prose only. Company: XDruid-I ALPHA LLC. Member: Christefer Lee Russell-Barnett. © 2026 XDruid-I ALPHA LLC. Patent pending. No patent number is printed here. XDruid I™ is a mark of the company. Not legal advice.
 

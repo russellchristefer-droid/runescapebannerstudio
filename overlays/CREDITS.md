@@ -20,7 +20,8 @@ Created using intellectual property belonging to Jagex Limited under the terms o
 Educational fan desk. Not a school. Studio for XDruid I [Alpha]. The game is not in these sidecars and is not served from the desk origin.
 
 Company: XDruid-I ALPHA LLC
-Member: Christefer Lee Russell-Barnett · russell.christefer@gmail.com  
+Member: Christefer Lee Russell-Barnett · russell.christefer@gmail.com
+© 2026 XDruid-I ALPHA LLC. Patent pending. XDruid I™. No patent number and no circle-R on this file.  
 Legal correspondence: John Kiriakou · jck307@hotmail.com  
 Product manager: Tory Voight · vvoight@gmail.com  
 Co-founder: Lynn Everett · lynneverett333@gmail.com  
