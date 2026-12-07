@@ -244,6 +244,8 @@ function StreamersPage() {
         <p className="text-sm text-parchment">
           <Link to="/">Desk</Link>
           {" · "}
+          <Link to="/merch">Streamers Merch</Link>
+          {" · "}
           <Link to="/youtubers">YouTube</Link>
           {" · "}
           <Link to="/x-live">X live</Link>

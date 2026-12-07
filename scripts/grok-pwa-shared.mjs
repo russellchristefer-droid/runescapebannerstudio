@@ -207,6 +207,11 @@ export function readGrokProjectId() {
   return String(fromProcess ?? "").trim();
 }
 
+export function readGrokExtensionsEnabled() {
+  const fromProcess = typeof process !== "undefined" ? process.env?.VITE_GROK_EXTENSIONS : "";
+  return String(fromProcess ?? "").trim() !== "0";
+}
+
 export function readXCreator() {
   const fromProcess = typeof process !== "undefined" ? process.env?.X_CREATOR : "";
   return String(fromProcess ?? "").trim();
@@ -234,6 +239,7 @@ export function grokExtensionsHeadTags(projectId = readGrokProjectId()) {
   if (projectId) {
     tags.push(`<meta name="grok-project-id" content="${id}">`);
   }
+  if (!readGrokExtensionsEnabled()) return tags;
   tags.push(
     `<script src="${GROK_EXTENSIONS_SCRIPT_SRC}"${
       projectId ? ` data-project-id="${id}"` : ""
@@ -333,17 +339,6 @@ function applyCustomCardFromFs(site, cwd) {
   return { ...site, card: "custom", image: disk };
 }
 
-function shareRev(site = {}) {
-  const rev = String(site.rev ?? "").trim();
-  return /^[A-Za-z0-9._-]{1,40}$/.test(rev) ? rev : "";
-}
-
-function stampSharePath(asset, rev) {
-  if (!rev) return asset;
-  const path = asset.startsWith("/") ? asset : `/${asset}`;
-  return path.replace(/(\.[a-zA-Z0-9]+)$/, `-${rev}$1`);
-}
-
 export function grokOgHeadTags({
   host = "",
   appName = DEFAULT_APP_NAME,
@@ -367,33 +362,30 @@ export function grokOgHeadTags({
   if (publicHost) {
     const asset = resolveOgCardAsset(site, cwd);
     const custom = Boolean(asset);
-    const rev = shareRev(site);
-    const stamped = custom ? stampSharePath(asset.startsWith("/") ? asset : `/${asset}`, rev) : "";
     let image = custom
-      ? `https://${publicHost}${stamped}`
+      ? `https://${publicHost}${asset.startsWith("/") ? asset : `/${asset}`}`
       : `${ogServiceUrl()}/v1/card.png?host=${encodeURIComponent(publicHost)}&title=${encodeURIComponent(title)}`;
     const color = !custom ? placeholderCardColor(site) : "";
     if (color) image += `&color=${encodeURIComponent(color)}`;
     tags.push(`<meta property="og:image" content="${escapeHtml(image)}">`);
-    tags.push(`<meta property="og:image:secure_url" content="${escapeHtml(image)}">`);
-    if (custom) {
-      tags.push(
-        `<meta property="og:image:type" content="${stamped.endsWith(".png") ? "image/png" : "image/jpeg"}">`,
-      );
-    }
     tags.push(`<meta property="og:image:width" content="1200">`);
     tags.push(`<meta property="og:image:height" content="630">`);
-    tags.push(`<meta name="twitter:image" content="${escapeHtml(image)}">`);
     const banner = String(site.banner ?? "").trim();
     if (banner) {
-      const bannerPath = stampSharePath(banner.startsWith("/") ? banner : `/${banner}`, rev);
-      const bannerUrl = `https://${publicHost}${bannerPath}`;
+      const bannerUrl = `https://${publicHost}${banner.startsWith("/") ? banner : `/${banner}`}`;
       tags.push(`<meta property="x:game:image" content="${escapeHtml(bannerUrl)}">`);
       tags.push(`<meta property="x:game:image:width" content="1200">`);
       tags.push(`<meta property="x:game:image:height" content="264">`);
     }
   }
   return tags;
+}
+
+function stripGrokExtensionsScript(html) {
+  return String(html).replace(
+    /<script\b[^>]*\bsrc\s*=\s*["'][^"']*\/grok-app-builder\/extensions\.js[^"']*["'][^>]*>\s*<\/script>/gi,
+    "",
+  );
 }
 
 export function stripShareMetaTags(html) {
@@ -454,6 +446,7 @@ export function injectGrokPwaHead(html, ctx = {}) {
     documentTitle,
   );
   let next = stripShareMetaTags(html);
+  if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
   const missing = grokPwaHeadTags(appName)
     .filter(([key]) => {
@@ -468,7 +461,7 @@ export function injectGrokPwaHead(html, ctx = {}) {
     grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
   );
 
-  if (!next.includes("/grok-app-builder/extensions.js")) {
+  if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {
     missing.push(...grokExtensionsHeadTags(projectId));
   } else if (projectId && !next.includes('name="grok-project-id"')) {
     missing.push(`<meta name="grok-project-id" content="${escapeHtml(projectId)}">`);

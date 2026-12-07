@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { BackLink } from "@/components/back-link";
 import { PlaceCard, PlaceGrid } from "@/components/place-card";
 import { MONSTERS, isDragon, monsterSlayerReq, monsterStillLine, monsterStillSrc, monsterWash } from "@/lib/monsters";
+import { monsterSpot } from "@/lib/monster-spots";
 import { familyLore } from "@/lib/monster-lore";
 import { pageMeta } from "@/lib/page-title";
 import type { Edition } from "@/lib/locations";
@@ -52,7 +53,16 @@ function BestiaryPage() {
     return MONSTERS.filter((row) => row.kind === "monster")
       .filter((row) => (slayerOnly ? row.slayer : true))
       .filter((row) => (canon === "both" ? true : row.edition === canon))
-      .filter((row) => !needle || row.name.toLowerCase().includes(needle) || row.slug.includes(needle.replace(/\s+/g, "-")));
+      .filter((row) => {
+        if (!needle) return true;
+        const spot = monsterSpot(row.id, row.where).toLowerCase();
+        return (
+          row.name.toLowerCase().includes(needle) ||
+          row.slug.includes(needle.replace(/\s+/g, "-")) ||
+          row.where.toLowerCase().includes(needle) ||
+          spot.includes(needle)
+        );
+      });
   }, [canon, slayerOnly, needle]);
   const osrsCount = MONSTERS.filter((row) => row.edition === "OSRS").length;
   const rs3Count = MONSTERS.filter((row) => row.edition === "RS3").length;
@@ -64,7 +74,7 @@ function BestiaryPage() {
         <BackLink />
         <h1 className="page-h1 site-title mt-1">Bestiary</h1>
         <p className="mt-2 max-w-2xl text-center text-sm text-muted">
-          One canon at a time. Search a name. Slayer hides the yard. Bosses have their own page.
+          One canon at a time. Each card names the room. Open it for the walk: door, floor, and what the trip needs. Bosses have their own page.
         </p>
         <p className="mt-1 text-center text-sm">
           <Link to="/bosses" className="text-parchment">
@@ -82,7 +92,7 @@ function BestiaryPage() {
             type="search"
             value={q}
             onChange={(event) => setQ(event.target.value)}
-            placeholder="Search by name"
+            placeholder="Search name or place"
             aria-label="Search bestiary"
             className="min-h-11 w-48 rounded-md border border-line bg-surface px-3 text-sm text-parchment"
           />
@@ -173,6 +183,7 @@ function GameBlock({ id, title, edition, rows }: { id: string; title: string; ed
                   })()}
                   game={title}
                   caption={monsterStillLine(row)}
+                  place={row.where}
                   wash={monsterWash(row)}
                   field={isDragon(row)}
                   edition={row.edition}

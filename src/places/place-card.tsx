@@ -23,6 +23,7 @@ export function PlaceCard({
   kind,
   game,
   caption,
+  place,
   wash,
   field,
   edition,
@@ -39,6 +40,7 @@ export function PlaceCard({
   god?: string;
   region?: string;
   caption?: string;
+  place?: string;
   wash?: string;
   field?: boolean;
   edition?: Edition;
@@ -169,6 +171,7 @@ export function PlaceCard({
             {kind} · {game}
           </p>
         )}
+        {place ? <p className="w-full px-2 pb-1 text-center text-[10px] text-parchment">{place}</p> : null}
         {canBanner ? (
           <div className={kind === "Town" ? "town-actions" : "flex flex-wrap justify-center gap-1 px-2 pb-2"}>
             <AppLink href={href} className="rs-chip min-h-11 text-xs">

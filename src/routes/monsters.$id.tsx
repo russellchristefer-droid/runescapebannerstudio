@@ -4,6 +4,7 @@ import { BackLink } from "@/components/back-link";
 import { StillPhoto } from "@/components/still-photo";
 import { monsterById, monsterHuntLine, monsterKillLine, monsterSlayerLink, monsterSlayerReq, monsterStillLine, monsterStillSrc, monsterTaskLine, monsterWatchLine, monsterWash, isDragon, sisterMonster } from "@/lib/monsters";
 import { monsterLead, monsterLore } from "@/lib/monster-lore";
+import { monsterSpot } from "@/lib/monster-spots";
 import { UseOnBanner } from "@/components/use-on-banner";
 import { OfficialPulse } from "@/components/official-pulse";
 import { pageMeta } from "@/lib/page-title";
@@ -22,6 +23,7 @@ function MonsterPage() {
   const sister = sisterMonster(row);
   const note = monsterLead(row);
   const lore = monsterLore(row);
+  const spot = monsterSpot(row.id, row.where);
   const dragon = isDragon(row);
   const hue = monsterWash(row);
   return (
@@ -72,6 +74,7 @@ function MonsterPage() {
           <section>
             <h2 className="section-h2">Where</h2>
             <p className="text-sm text-muted">{row.where}</p>
+            {spot !== row.where ? <p className="mt-2 text-sm text-muted">{spot}</p> : null}
             {row.gate ? <p className="mt-2 text-sm text-muted">{row.gate}</p> : null}
             <p className="mt-2 text-sm text-muted">{monsterTaskLine(row)}</p>
           </section>

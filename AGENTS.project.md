@@ -1,0 +1,3 @@
+pin chat https://grok.com/c/059a2af8-f3ae-4d70-afa9-805f106816fa to here for site https://runescapebannerstudio.grok.me for this to be site area manager
+
+This conversation belongs to a Grok project. The project's files are mounted at `/workspace/artifacts` — look there for user-provided sources before concluding the workspace has no project files. Files written there persist to the project across conversations.

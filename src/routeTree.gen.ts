@@ -25,6 +25,7 @@ import { Route as JmodsRouteImport } from './routes/jmods'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LumbRouteImport } from './routes/lumb'
+import { Route as MerchRouteImport } from './routes/merch'
 import { Route as PvpRouteImport } from './routes/pvp'
 import { Route as SenntistenRouteImport } from './routes/senntisten'
 import { Route as SitesRouteImport } from './routes/sites'
@@ -124,6 +125,11 @@ const LegalRoute = LegalRouteImport.update({
 const LumbRoute = LumbRouteImport.update({
   id: '/lumb',
   path: '/lumb',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchRoute = MerchRouteImport.update({
+  id: '/merch',
+  path: '/merch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PvpRoute = PvpRouteImport.update({
@@ -244,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/knowledge': typeof KnowledgeRoute
   '/legal': typeof LegalRoute
   '/lumb': typeof LumbRoute
+  '/merch': typeof MerchRoute
   '/pvp': typeof PvpRoute
   '/senntisten': typeof SenntistenRoute
   '/sites': typeof SitesRoute
@@ -282,6 +289,7 @@ export interface FileRoutesByTo {
   '/knowledge': typeof KnowledgeRoute
   '/legal': typeof LegalRoute
   '/lumb': typeof LumbRoute
+  '/merch': typeof MerchRoute
   '/pvp': typeof PvpRoute
   '/senntisten': typeof SenntistenRoute
   '/sites': typeof SitesRoute
@@ -321,6 +329,7 @@ export interface FileRoutesById {
   '/knowledge': typeof KnowledgeRoute
   '/legal': typeof LegalRoute
   '/lumb': typeof LumbRoute
+  '/merch': typeof MerchRoute
   '/pvp': typeof PvpRoute
   '/senntisten': typeof SenntistenRoute
   '/sites': typeof SitesRoute
@@ -361,6 +370,7 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/legal'
     | '/lumb'
+    | '/merch'
     | '/pvp'
     | '/senntisten'
     | '/sites'
@@ -399,6 +409,7 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/legal'
     | '/lumb'
+    | '/merch'
     | '/pvp'
     | '/senntisten'
     | '/sites'
@@ -437,6 +448,7 @@ export interface FileRouteTypes {
     | '/knowledge'
     | '/legal'
     | '/lumb'
+    | '/merch'
     | '/pvp'
     | '/senntisten'
     | '/sites'
@@ -476,6 +488,7 @@ export interface RootRouteChildren {
   KnowledgeRoute: typeof KnowledgeRoute
   LegalRoute: typeof LegalRoute
   LumbRoute: typeof LumbRoute
+  MerchRoute: typeof MerchRoute
   PvpRoute: typeof PvpRoute
   SenntistenRoute: typeof SenntistenRoute
   SitesRoute: typeof SitesRoute
@@ -610,6 +623,13 @@ declare module '@tanstack/react-router' {
       path: '/lumb'
       fullPath: '/lumb'
       preLoaderRoute: typeof LumbRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merch': {
+      id: '/merch'
+      path: '/merch'
+      fullPath: '/merch'
+      preLoaderRoute: typeof MerchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pvp': {
@@ -772,6 +792,7 @@ const rootRouteChildren: RootRouteChildren = {
   KnowledgeRoute: KnowledgeRoute,
   LegalRoute: LegalRoute,
   LumbRoute: LumbRoute,
+  MerchRoute: MerchRoute,
   PvpRoute: PvpRoute,
   SenntistenRoute: SenntistenRoute,
   SitesRoute: SitesRoute,
