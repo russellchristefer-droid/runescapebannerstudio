@@ -126,6 +126,11 @@ export function SiteHeader({
           </div>
           <p className="studio-legal">Not a Jagex product</p>
           <p className="studio-legal">XDruid-I ALPHA LLC · Patent pending</p>
+          <p className="studio-legal">
+            <a href="https://xdruidi.grok.me/" target="_blank" rel="noopener noreferrer">
+              Studio for XDruid I
+            </a>
+          </p>
         </div>
         {clock ? <UtcClock /> : null}
         <div className="mt-2 hidden md:block">

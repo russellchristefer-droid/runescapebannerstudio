@@ -9,7 +9,7 @@ export const GAME_NAV = [
   ["/clan-wars", "Clan Wars"],
 ] as const;
 
-/** The desk. XDruid I is a separate project and is not linked from here. */
+/** The product. The game itself stays at xdruidi.grok.me. */
 export const STUDIO_NAV = [
   ["/", "Banner desk"],
   ["/edit", "Clip bench"],

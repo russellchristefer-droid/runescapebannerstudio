@@ -1449,6 +1449,9 @@ export function Studio() {
         <a href="#desk" className="rs-chip min-h-11 text-xs">
           Open the desk
         </a>
+        <a href="https://xdruidi.grok.me/" target="_blank" rel="noopener noreferrer" className="rs-chip min-h-11 text-xs">
+          XDruid I
+        </a>
       </nav>
       <TownHero onTown={(name, ed) => setHeroTown({ name, edition: ed })} />
       <OracleLine place={heroTown.name} edition={heroTown.edition} />

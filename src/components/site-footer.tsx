@@ -21,6 +21,12 @@ export function SiteFooter() {
       <p className="mt-2">
         <a href="mailto:russell.christefer@gmail.com">russell.christefer@gmail.com</a>
       </p>
+      <p className="mt-2">
+        XDruid I [Alpha] is the Studio’s own game. It is not on this desk.{" "}
+        <a href="https://xdruidi.grok.me/" target="_blank" rel="noopener noreferrer">
+          xdruidi.grok.me
+        </a>
+      </p>
       <p className="mt-2">{FAN_POLICY}</p>
     </footer>
   );

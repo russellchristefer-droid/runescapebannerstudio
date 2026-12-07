@@ -18,7 +18,7 @@ function DonatePage() {
           Independent desk. If a plate or clip saved you ten minutes — Cash App.
         </p>
         <p className="text-sm text-muted">
-          XDruid-I ALPHA LLC operates this desk. Optional tip to Christefer Lee Russell-Barnett. Not Jagex. Not a purchase of game art.
+          XDruid-I ALPHA LLC operates this desk. Optional tip to Christefer Lee Russell-Barnett. Not Jagex. Not a purchase of game art, and not a purchase of XDruid I.
           Not a guild bank.
         </p>
         <p className="text-sm">
