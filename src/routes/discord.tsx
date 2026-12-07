@@ -83,6 +83,8 @@ function DiscordPage() {
           <Link to="/jmods">Jagex directory</Link>
           {" · "}
           <Link to="/streamers">Twitch Streamers</Link>
+          {" · "}
+          <Link to="/merch">Streamers Merch</Link>
         </p>
       </main>
     </div>

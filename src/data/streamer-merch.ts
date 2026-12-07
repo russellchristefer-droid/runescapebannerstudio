@@ -1,30 +1,36 @@
-/** Shops that answered on 6 December 2026. Tips, codes, and parked domains are not here. */
+/** Creator shops that opened with their own goods on 6 December 2026. Tips, codes, parked domains, and password stores are not here. */
 export type MerchLink = { href: string; label: string };
 
+const JAGEX: MerchLink[] = [
+  { href: "https://runescapemerch.com/", label: "US and Canada" },
+  { href: "https://runescapemerch.co/", label: "Rest of world" },
+];
+
 export const STREAMER_MERCH: Record<string, MerchLink[]> = {
-  "official-osrs": [
-    { href: "https://runescapemerch.com/", label: "US and Canada" },
-    { href: "https://www.runescapemerch.co/", label: "Rest of world" },
-  ],
-  "official-rs": [
-    { href: "https://runescapemerch.com/", label: "US and Canada" },
-    { href: "https://www.runescapemerch.co/", label: "Rest of world" },
-  ],
-  b0aty: [{ href: "https://shop.b0aty.com/", label: "Shop" }],
+  "official-osrs": JAGEX,
+  "official-rs": JAGEX,
+  b0aty: [{ href: "https://b0aty-shop.fourthwall.com/", label: "Shop" }],
   faux: [{ href: "https://fauxosrs.com/", label: "Shop" }],
   gnomonkey: [{ href: "https://gnomonkey-shop.fourthwall.com/", label: "Shop" }],
-  framed: [{ href: "https://framed-shop.fourthwall.com/", label: "Shop" }],
-  j1mmy: [{ href: "https://j1mmy-shop.fourthwall.com/", label: "Shop" }],
-  coxie: [{ href: "https://coxie-shop.fourthwall.com/", label: "Shop" }],
-  mmorpg: [{ href: "https://mmorpg-shop.fourthwall.com/", label: "Shop" }],
-  ditterbitter: [{ href: "https://ditterbitter-shop.fourthwall.com/", label: "Shop" }],
+  framed: [
+    { href: "https://framed-shop.fourthwall.com/", label: "Shop" },
+    { href: "https://wallfriends.shop/", label: "Wall Friends" },
+  ],
+  j1mmy: [
+    { href: "https://j1mmy-shop.fourthwall.com/", label: "Shop" },
+    { href: "https://wallfriends.shop/", label: "Wall Friends" },
+  ],
+  coxie: [{ href: "https://shop.coxie.live/", label: "Shop" }],
+  ditter: [{ href: "https://ditterbitter-shop.fourthwall.com/", label: "Shop" }],
   kempq: [{ href: "https://kempq-shop.fourthwall.com/", label: "Shop" }],
   raikesy: [{ href: "https://raikesy-shop.fourthwall.com/", label: "Shop" }],
-  jillyfish: [{ href: "https://jillyfish-shop.fourthwall.com/", label: "Shop" }],
+  jillyfish: [{ href: "https://fishpondmerch.com/", label: "Shop" }],
   odablock: [{ href: "https://odablock.net/", label: "Shop" }],
   soup: [{ href: "https://souprs.gg/", label: "Shop" }],
+  settled: [{ href: "https://swampletics.com/", label: "Shop" }],
+  mr_mammal: [{ href: "https://mr-mammal-shop.fourthwall.com/", label: "Shop" }],
   zizaran: [{ href: "https://shop.zizaran.com/", label: "Shop" }],
   itrolledu: [{ href: "https://itrolledu-shop.fourthwall.com/", label: "Shop" }],
   mukluk: [{ href: "https://mukluk-shop.fourthwall.com/", label: "Shop" }],
-  sr_bigboaby: [{ href: "https://streamlabs.com/sr_bigboaby/merch", label: "Shop" }],
+  hanarisu: [{ href: "https://uwumarket.us/collections/hanarisu", label: "Shop" }],
 };

@@ -429,6 +429,8 @@ function XLivePage() {
           {" · "}
           <Link to="/streamers">Twitch Streamers</Link>
           {" · "}
+          <Link to="/merch">Streamers Merch</Link>
+          {" · "}
           <Link to="/youtubers">YouTube</Link>
           {" · "}
           <Link to="/discord">Discord</Link>

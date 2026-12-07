@@ -19,7 +19,7 @@ export function LegalPage() {
         >
           <h1 className="page-h1 m-0 text-left">Legal</h1>
           <p className="mt-2 text-xs tracking-[0.08em] text-[#c4a35a]">
-            RuneScape Banner Studio · XDruid-I ALPHA LLC · XDruid I [Alpha]
+            RuneScape Banner Studio · XDruid-I ALPHA LLC
           </p>
           <p className="mt-1 text-xs text-faint">Effective 5 December 2026</p>
           <p className="mt-4 text-sm text-muted">
@@ -30,7 +30,7 @@ export function LegalPage() {
             <a href="#operator">1. Operator</a>
             <a href="#company">2. Company</a>
             <a href="#nature">3. Nature</a>
-            <a href="#xdruid">4. XDruid I</a>
+            <a href="#xdruid">4. Separate project</a>
             <a href="#jagex">5. Jagex</a>
             <a href="#marks">6. Marks</a>
             <a href="#data">7. Data</a>
@@ -44,7 +44,7 @@ export function LegalPage() {
             <p>
               The <Term>Operator</Term> of the <Term>Studio</Term> is <Term>XDruid-I ALPHA LLC</Term>.
               Christefer Lee Russell-Barnett is the member who runs this desk.
-              The Studio operates this desk and develops XDruid I [Alpha]. The game is not served from this origin.
+              The Studio operates this desk. XDruid I is a separate project and is not linked from this origin.
             </p>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <Fact label="Company">XDruid-I ALPHA LLC</Fact>
@@ -85,16 +85,6 @@ export function LegalPage() {
                   rel="noopener noreferrer"
                 >
                   https://runescapebannerstudio.grok.me/
-                </a>
-              </Fact>
-              <Fact label="XDruid I">
-                <a
-                  className="text-parchment"
-                  href="https://xdruidi.grok.me/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  https://xdruidi.grok.me/
                 </a>
               </Fact>
               <Fact label="Tips">
@@ -223,8 +213,8 @@ export function LegalPage() {
             <p className="mt-3">
               RuneScape Banner Studio is that desk, plus a local <Term>Clip bench</Term>. It is not a game, not a game
               client, not Jagex Support, not a bank, not a marketplace, and not a broadcast studio. It does not give
-              legal, financial, or account advice. XDruid I [Alpha] is the Studio’s own game. It is not an educational
-              use of Jagex property, and it is not taught on this origin.
+              legal, financial, or account advice. XDruid I is a separate project. It is not taught here and it is not
+              linked from this origin.
             </p>
             <p className="mt-3">
               The Studio does not log into RuneScape, sell gold, or print official Jagex logos.
@@ -233,51 +223,10 @@ export function LegalPage() {
             </p>
           </Clause>
 
-          <Clause id="xdruid" n="4" title="XDruid I [Alpha]">
+          <Clause id="xdruid" n="4" title="Separate project">
             <p>
-              XDruid I [Alpha] is the Studio’s original game. The public name is XDruid I. The stage is Alpha.
-              It is a SNES-style homestead for a desktop browser on a personal computer. A phone or a tablet is asked
-              to continue on a computer. It is not a phone application, not a RuneScape client, and not affiliated with,
-              endorsed by, or connected to Jagex.
-            </p>
-            <p className="mt-3">
-              This origin is the studio desk. It does not host the game, the save, the cartridge, or the Python window.
-            </p>
-            <p className="mt-3">
-              The live game is{" "}
-              <a className="text-parchment" href="https://xdruidi.grok.me/" target="_blank" rel="noopener noreferrer">
-                https://xdruidi.grok.me/
-              </a>
-              . The public source is{" "}
-              <a
-                className="text-parchment"
-                href="https://github.com/russellchristefer-droid/XDruidI--ALPHA-PUBLIC"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                russellchristefer-droid/XDruidI--ALPHA-PUBLIC
-              </a>
-              . That repository holds the project legal note and the security note. Two companions ship with the source
-              and are not the browser game: a 32 KB SNES LoROM cartridge, internal title XDRUID I ALPHA, and a Python
-              desktop window titled XDruid I — Alpha. Neither is a port. Neither is a stable release. Cloudflare is the
-              edge in front of the game host. It is not a Cloudflare Worker or Pages app, and it is not this desk.
-            </p>
-            <p className="mt-3">
-              The game is a work in progress. Lands, gates, spells, days, and the save format can change between builds.
-              There is no warranty and no promise that a save from one build will load in a later one. The homestead is
-              stored in the browser on that device. Ordinary play does not require an account and does not upload the save.
-              If a hosted copy offers sign-in, that session is separate from the yard save. Clearing site data wipes the
-              homestead. Do not put passwords, recovery codes, or private facts in the yard, the pack notes, or the chat.
-            </p>
-            <p className="mt-3">
-              The fish and fishing-rod icons in the game are third-party pixel art. They are used only inside the game:
-              the rod in the farmer’s hand, and the fish from the pond. They are not a standalone pack and are not offered
-              for reuse. Do not extract them and redistribute them. Other original game art, code, and design stay with
-              XDruid-I ALPHA LLC. Patent pending, as stated in clause 2. No patent number is printed here.
-            </p>
-            <p className="mt-3">
-              Security reports go to the repository owner in private. Do not post a working exploit in a public issue.
-              Do not attack the host, other players, or the repository.
+              XDruid I is a separate project. This origin does not host it, does not describe how to play it, and does
+              not link to it. Nothing on this desk is a door to that project.
             </p>
           </Clause>
 
@@ -328,10 +277,6 @@ export function LegalPage() {
             <p>
               No account is required for the Banner Studio desk. Desk JPEGs and clip MP4s stay on the user’s device unless the
               user uploads them elsewhere. Do not export a Bank PIN.
-            </p>
-            <p className="mt-3">
-              XDruid I [Alpha] saves stay in the browser on the player’s device. Ordinary play does not require an account
-              and does not upload the save. This desk does not hold those saves.
             </p>
             <p className="mt-3">
               Hiscores are public Jagex boards and fail-soft. Live badges appear only if a key is
@@ -708,10 +653,6 @@ export function LegalPage() {
           </p>
           <p className="mt-3 text-parchment">
             <Link to="/">Desk</Link>
-            {" · "}
-            <a href="https://xdruidi.grok.me/" target="_blank" rel="noopener noreferrer">
-              XDruid I
-            </a>
             {" · "}
             <a href="mailto:jck307@hotmail.com">Legal</a>
             {" · "}

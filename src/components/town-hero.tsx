@@ -8,6 +8,7 @@ import { type HeroChip, gameLabel, heroPool } from "@/lib/hero-pools";
 
 const HALLS = [
   { to: "/streamers", label: "Twitch", aria: "Twitch Streamers", src: "/brands/twitch.svg" },
+  { to: "/merch", label: "Streamers Merch", aria: "Streamers Merch" },
   { to: "/youtubers", label: "YouTube", aria: "YouTube", src: "/brands/youtube.svg" },
   { to: "/x-live", label: "X", aria: "X", src: "/brands/x.svg" },
 ] as const;
@@ -27,7 +28,7 @@ function HallChip({
   to: string;
   label: string;
   aria: string;
-  src: string;
+  src?: string;
 }) {
   const [mark, setMark] = useState(true);
   return (
@@ -36,7 +37,7 @@ function HallChip({
       aria-label={aria}
       className="rs-chip min-h-11 gap-2 text-xs"
     >
-      {mark ? (
+      {src && mark ? (
         <img
           src={src}
           alt=""

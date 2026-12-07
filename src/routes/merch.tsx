@@ -35,9 +35,14 @@ function MerchPage() {
         (row.twitch ?? "").toLowerCase().includes(needle) ||
         shopText.includes(needle)
       );
-    }).sort((a, b) => Number(Boolean(STREAMER_MERCH[b.id])) - Number(Boolean(STREAMER_MERCH[a.id])) || Number(Boolean(b.official)) - Number(Boolean(a.official)) || a.name.localeCompare(b.name));
+    }).sort(
+      (a, b) =>
+        Number(Boolean(b.official)) - Number(Boolean(a.official)) ||
+        Number(Boolean(STREAMER_MERCH[b.id])) - Number(Boolean(STREAMER_MERCH[a.id])) ||
+        a.name.localeCompare(b.name),
+    );
   }, [needle, openOnly]);
-  const openCount = CHANNELS.filter((row) => STREAMER_MERCH[row.id]?.length).length;
+  const openCount = CHANNELS.filter((row) => STREAMER_MERCH[row.id]?.length && !row.official).length;
 
   return (
     <div className="min-h-dvh bg-bg text-fg">
@@ -45,9 +50,9 @@ function MerchPage() {
         <BackLink />
         <h1 className="page-h1 mt-1">Streamers Merch</h1>
         <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted">
-          Shops the hall publishes. Checked 6 December 2026. A tip jar, a sponsor code, and a parked domain are not a shop. This desk does not sell the shirts and does not take a cut.
+          The shops, not the tip jars. Jagex’s store first, then the creator shops that opened with their own goods. Checked 6 December 2026. This desk does not sell the shirts and does not take a cut.
         </p>
-        <p className="mt-1 text-center text-[11px] text-faint">{openCount} open shops in the hall.</p>
+        <p className="mt-1 text-center text-[11px] text-faint">{openCount} creator shops in the hall.</p>
         <span className="mx-auto mt-2 block h-px w-24 bg-[#c4a35a]/80" aria-hidden="true" />
         <div className="mx-auto mt-3 flex max-w-md flex-wrap items-end justify-center gap-2">
           <label className="block min-w-48 flex-1 text-[10px] text-muted">
@@ -63,51 +68,75 @@ function MerchPage() {
           </label>
           <button
             type="button"
-            aria-pressed={openOnly}
-            className={`rs-chip min-h-11 text-xs ${openOnly ? "rs-chip-on" : ""}`}
+            aria-pressed={!openOnly}
+            className={`rs-chip min-h-11 text-xs ${!openOnly ? "rs-chip-on" : ""}`}
             onClick={() => setOpenOnly((on) => !on)}
           >
-            Open shops
+            Whole hall
           </button>
         </div>
       </header>
-      <main id="content" className="mx-auto flex max-w-3xl flex-col gap-4 px-5 py-6 md:px-8">
-        {rows.length ? (
+      <main id="content" className="mx-auto flex max-w-3xl flex-col gap-8 px-5 py-6 md:px-8">
+        <section>
+          <h2 className="mb-3 text-sm font-semibold text-parchment">Official</h2>
           <ul className="flex flex-col gap-2">
-            {rows.map((row) => {
-              const shops = STREAMER_MERCH[row.id] ?? [];
-              return (
-                <li key={row.id} className="rs-panel flex flex-col gap-1 px-3 py-2 sm:flex-row sm:items-start sm:justify-between">
-                  <span className="text-sm">
-                    {row.name}
-                    {row.official ? <span className="ml-2 text-[10px] text-faint">Official</span> : null}
-                    <span className="mt-1 block text-[12px] text-muted">{gameLabel(row.game)}</span>
-                  </span>
-                  <span className="flex flex-wrap gap-3 text-sm text-parchment">
-                    {shops.length ? (
-                      shops.map((shop) => (
-                        <a key={shop.href} href={shop.href} target="_blank" rel="noopener noreferrer">
-                          {shop.label}
-                        </a>
-                      ))
-                    ) : (
-                      <span className="text-faint">No public shop</span>
-                    )}
-                    {row.twitch ? (
-                      <a href={twitchUrl(row.twitch)} target="_blank" rel="noopener noreferrer">
-                        Twitch
-                      </a>
-                    ) : null}
-                  </span>
-                </li>
-              );
-            })}
+            <li className="rs-panel flex flex-col gap-1 px-3 py-2 sm:flex-row sm:items-start sm:justify-between">
+              <span className="text-sm">
+                Jagex
+                <span className="ml-2 text-[10px] text-faint">Official</span>
+                <span className="mt-1 block text-[12px] text-muted">Old School and RuneScape</span>
+              </span>
+              <span className="flex flex-wrap gap-3 text-sm text-parchment">
+                <a href="https://runescapemerch.com/" target="_blank" rel="noopener noreferrer">
+                  US and Canada
+                </a>
+                <a href="https://runescapemerch.co/" target="_blank" rel="noopener noreferrer">
+                  Rest of world
+                </a>
+              </span>
+            </li>
           </ul>
-        ) : (
-          <p className="text-sm text-muted">No names match.</p>
-        )}
+        </section>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold text-parchment">Creator shops</h2>
+          {rows.filter((row) => !row.official).length ? (
+            <ul className="flex flex-col gap-2">
+              {rows
+                .filter((row) => !row.official)
+                .map((row) => {
+                  const shops = STREAMER_MERCH[row.id] ?? [];
+                  return (
+                    <li key={row.id} className="rs-panel flex flex-col gap-1 px-3 py-2 sm:flex-row sm:items-start sm:justify-between">
+                      <span className="text-sm">
+                        {row.name}
+                        <span className="mt-1 block text-[12px] text-muted">{gameLabel(row.game)}</span>
+                      </span>
+                      <span className="flex flex-wrap gap-3 text-sm text-parchment">
+                        {shops.length ? (
+                          shops.map((shop) => (
+                            <a key={shop.href} href={shop.href} target="_blank" rel="noopener noreferrer">
+                              {shop.label}
+                            </a>
+                          ))
+                        ) : (
+                          <span className="text-faint">No public shop</span>
+                        )}
+                        {row.twitch ? (
+                          <a href={twitchUrl(row.twitch)} target="_blank" rel="noopener noreferrer">
+                            Twitch
+                          </a>
+                        ) : null}
+                      </span>
+                    </li>
+                  );
+                })}
+            </ul>
+          ) : (
+            <p className="text-sm text-muted">No names match.</p>
+          )}
+        </section>
         <p className="text-sm text-muted">
-          Jagex’s store is the official one. Creator shops are theirs. Turn off Open shops to see the rest of the hall.
+          A tip jar, a sponsor code, a parked domain, and a password-locked store are not a shop. Whole hall shows the names with no public store. Creator shops are theirs. Jagex’s store is the official one.
         </p>
         <p className="text-sm text-parchment">
           <Link to="/streamers">Twitch Streamers</Link>

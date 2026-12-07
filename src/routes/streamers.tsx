@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { BackLink } from "@/components/back-link";
 import { CHANNELS, discordUrl, kickUrl, twitchUrl, type Channel, xUrl } from "@/data/channels";
+import { STREAMER_MERCH } from "@/data/streamer-merch";
 import { OfficialSites } from "@/components/official-sites";
 import { pageMeta } from "@/lib/page-title";
 
@@ -57,6 +58,11 @@ function Row({
         {hallLinks(row).map(([label, href]) => (
           <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${row.name} on ${label}`}>
             {label}
+          </a>
+        ))}
+        {(STREAMER_MERCH[row.id] ?? []).map((shop) => (
+          <a key={shop.href} href={shop.href} target="_blank" rel="noopener noreferrer" aria-label={`${row.name} ${shop.label}`}>
+            {shop.label === "Shop" ? "Merch" : shop.label}
           </a>
         ))}
       </span>

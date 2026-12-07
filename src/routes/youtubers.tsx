@@ -256,6 +256,8 @@ function YoutubersPage() {
           {" · "}
           <Link to="/streamers">Twitch Streamers</Link>
           {" · "}
+          <Link to="/merch">Streamers Merch</Link>
+          {" · "}
           <Link to="/x-live">X live</Link>
           {" · "}
           <Link to="/discord">Discord</Link>

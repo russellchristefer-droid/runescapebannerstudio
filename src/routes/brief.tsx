@@ -33,7 +33,6 @@ function BriefPage() {
           <li>Twitch / YouTube / 9:16 plates from a town still</li>
           <li>Local clip bench · file stays on this machine</li>
           <li>Educational fan desk · not Jagex · not a school</li>
-          <li>Studio for XDruid I [Alpha] · the game is not on this desk</li>
         </ul>
         <section>
           <h2 className="section-h2">What it is</h2>
@@ -83,7 +82,7 @@ function BriefPage() {
               <In to="/knowledge">Sites</In> — official Jagex first, then Jagex Launcher, RuneLite, Alt1, wikis. <In to="/jmods">Jagex directory</In> — official pages, not a staff login.
             </li>
             <li>
-              <In to="/stream">Stream</In> — go-live notes. <In to="/x-live">X live</In> — hall of public X handles (Old School, RuneScape, Dragonwilds) plus Live Studio steps. No stream key on this origin. <In to="/streamers">Twitch Streamers</In> — one Twitch hall. <In to="/youtubers">YouTube Streamers</In> — YouTube hall only. <In to="/discord">Discord</In> — official Jagex servers first, then wiki and tools. Not a clan dump.
+              <In to="/stream">Stream</In> — go-live notes. <In to="/x-live">X live</In> — hall of public X handles (Old School, RuneScape, Dragonwilds) plus Live Studio steps. No stream key on this origin. <In to="/streamers">Twitch Streamers</In> — one Twitch hall. <In to="/merch">Streamers Merch</In> — official Jagex store, then creator shops that answered. <In to="/youtubers">YouTube Streamers</In> — YouTube hall only. <In to="/discord">Discord</In> — official Jagex servers first, then wiki and tools. Not a clan dump.
             </li>
             <li>
               <In to="/edit">Clip Editor</In> — the other half of Banner Studio. Local video: Upload a clip you own, mark In / Out, mute, gain, fades, Save an MP4. Desk banner (from Save for clips on the home desk) sits top or bottom. The clip stays on this device. It does not go live.
@@ -92,7 +91,7 @@ function BriefPage() {
               Alt1 and RuneLite sidecars live on GitHub only. Still compositor and clip bench are separate add-app / sideload plugins. They do not click. They are not Plugin Hub. Marks stay Jagex's.
             </li>
             <li>
-              <In to="/legal">Legal</In> — educational fan desk. Fan Content Policy for the desk only. XDruid I [Alpha] is the studio’s original game, played at xdruidi.grok.me on a desktop browser. This desk does not host it. Public source: russellchristefer-droid/XDruidI--ALPHA-PUBLIC. Company: XDruid-I ALPHA LLC. Member: Christefer Lee Russell-Barnett. © 2026. Patent pending. No patent number is printed. XDruid I™. Legal correspondence: John Kiriakou. Product manager: Tory Voight. Co-founder: Lynn Everett. <In to="/donate">Donate</In> — optional Cash App tip. Not Jagex. Not a guild bank. Not a sale of the company’s rights.
+              <In to="/legal">Legal</In> — educational fan desk. Fan Content Policy for the desk only. Company: XDruid-I ALPHA LLC. Member: Christefer Lee Russell-Barnett. © 2026. Patent pending. No patent number is printed. Legal correspondence: John Kiriakou. Product manager: Tory Voight. Co-founder: Lynn Everett. <In to="/donate">Donate</In> — optional Cash App tip. Not Jagex. Not a guild bank. Not a sale of the company’s rights.
             </li>
           </ul>
         </section>

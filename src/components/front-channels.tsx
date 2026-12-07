@@ -90,6 +90,9 @@ export function FrontChannels() {
         <Link to="/streamers" className="text-parchment">
           All channels
         </Link>
+        <Link to="/merch" className="text-parchment">
+          Streamers Merch
+        </Link>
         {DIRECTORIES.slice(0, 2).map((item) => (
           <a
             key={item.href}
