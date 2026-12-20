@@ -24,12 +24,20 @@ import {
   renderInstallPageHtml,
   renderWebManifest,
 } from "../../scripts/grok-pwa-shared.mjs";
+import { stampResponse } from "../../src/lib/headers";
 
 interface GrokPwaEvent {
   url: URL;
   req: { method: string; headers: Headers };
 }
 
+function cdnCache(path: string): string | null {
+  if (path === "/legal" || path.startsWith("/legal/") || path.startsWith("/edit") || path.startsWith("/api/")) {
+    return null;
+  }
+  if (path === "/") return "public, s-maxage=60, stale-while-revalidate=300";
+  return "public, s-maxage=600, stale-while-revalidate=86400";
+}
 function requestHost(event: GrokPwaEvent): string {
   return (
     event.req.headers.get("x-forwarded-host") ?? event.req.headers.get("host") ?? event.url.host
@@ -70,6 +78,16 @@ export default async function grokPwaMiddleware(
   const path = event.url.pathname;
   const urlWithQuery = path + event.url.search;
 
+  if (path === "/healthz") {
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": "noindex",
+      },
+    });
+  }
+
   if (path === "/__grok/manifest.webmanifest" || path === "/__grok/manifest.json") {
     return new Response(renderWebManifest(requestHost(event)), {
       headers: {
@@ -105,7 +123,13 @@ export default async function grokPwaMiddleware(
     String(result.headers.get("content-type") ?? "").includes("text/html") &&
     !result.headers.get("content-encoding")
   ) {
-    return injectHeadStreaming(result, requestHost(event));
+    const https = (event.req.headers.get("x-forwarded-proto") ?? "https") !== "http";
+    const stamped = stampResponse(result, path, https);
+    if (stamped.status === 200 && !stamped.headers.has("set-cookie")) {
+      const cache = cdnCache(path);
+      if (cache) stamped.headers.set("Vercel-CDN-Cache-Control", cache);
+    }
+    return injectHeadStreaming(stamped, requestHost(event));
   }
   return result;
 }

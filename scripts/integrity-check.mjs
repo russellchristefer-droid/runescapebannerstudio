@@ -53,7 +53,7 @@ for (const header of [
   if (!vercel.includes(header) || !headers.includes(header)) fail.push(`missing ${header}`);
 }
 if (!pwa.includes("stampResponse")) fail.push("nitro missing stampResponse");
-if (!/charSet:\s*"utf-8"/.test(root) || !/lang="en"/.test(root)) fail.push("html charset/lang");
+if (!/charSet:\s*"utf-8"/.test(root) || !/lang="en(?:-GB)?"/.test(root)) fail.push("html charset/lang");
 
 if (fail.length) {
   console.error(fail.join("\n"));
