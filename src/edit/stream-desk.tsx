@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { readDesk } from "@/desk/store";
+import { readDesk, type DeskStore } from "@/desk/store";
 import { sanitizeDisplayName, sanitizeWorld } from "@/lib/rsText";
 import {
   CHECKLIST,
@@ -16,8 +16,11 @@ import {
 } from "@/lib/stream-guide";
 
 export function StreamDesk() {
-  const saved = readDesk();
+  const [saved, setSaved] = useState<DeskStore>({});
   const [copyNote, setCopyNote] = useState("");
+  useEffect(() => {
+    setSaved(readDesk());
+  }, []);
   const name = sanitizeDisplayName(saved.streamer ?? "");
   const world = sanitizeWorld(saved.world ?? "");
   const category = saved.edition === "RS3" ? "RuneScape" : "Old School RuneScape";

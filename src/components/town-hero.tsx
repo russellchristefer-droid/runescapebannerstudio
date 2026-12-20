@@ -3,12 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { useVisibleNow } from "@/hooks/use-visible-now";
 import { HERO_PERIOD_MS, formatRemain, heroStillIndex } from "@/lib/still-clock";
 import { bobLine, placeSlug } from "@/lib/bob-lines";
-import { type Edition } from "@/lib/locations";
 import { type HeroChip, gameLabel, heroPool } from "@/lib/hero-pools";
 
 const HALLS = [
   { to: "/streamers", label: "Twitch", aria: "Twitch Streamers", src: "/brands/twitch.svg" },
-  { to: "/merch", label: "Streamers Merch", aria: "Streamers Merch" },
+  { to: "/merch", label: "Streamers Merch", aria: "Streamers Merch", src: "/favicon.svg" },
   { to: "/youtubers", label: "YouTube", aria: "YouTube", src: "/brands/youtube.svg" },
   { to: "/x-live", label: "X", aria: "X", src: "/brands/x.svg" },
 ] as const;
@@ -60,11 +59,7 @@ function heroFromSearch(): HeroChip {
   return "RSC";
 }
 
-export function TownHero({
-  onTown,
-}: {
-  onTown?: (name: string, edition: Edition) => void;
-}) {
+export function TownHero() {
   const [edition, setEdition] = useState<HeroChip>(heroFromSearch);
   const [origin, setOrigin] = useState(() => Date.now());
   const [skip, setSkip] = useState(0);
@@ -97,7 +92,6 @@ export function TownHero({
     img.onload = () => {
       setShown(shot.src);
       setCaption(shot.name);
-      if (edition !== "RSC") onTown?.(shot.name, edition);
     };
     img.onerror = () => setSkip((count) => (count + 1) % Math.max(1, n));
     img.src = shot.src;
@@ -169,14 +163,15 @@ export function TownHero({
         {name} · {game}
       </p>
       <p
-        className="px-3 pb-1 text-center text-sm text-parchment/80 md:px-8"
+        className="mx-auto max-w-xl px-3 pb-1 text-center text-sm text-parchment/80 md:px-8"
         style={{ fontFamily: "Fondamento, serif" }}
         aria-live="polite"
+        suppressHydrationWarning
       >
         “{quote}”
+        <span className="mt-1 block font-sans text-[11px] text-muted">— Bob the Cat</span>
       </p>
-      <p className="text-center text-[11px] text-muted">— Bob the Cat</p>
-      <p className="pb-2 text-center text-[11px] text-faint">
+      <p className="pb-2 text-center text-[11px] text-faint" suppressHydrationWarning>
         {edition === "RSC" ? "Archive. The worlds are not on this page." : `Next still in ${formatRemain(remain)}`}
       </p>
     </section>

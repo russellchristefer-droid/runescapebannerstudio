@@ -66,6 +66,9 @@ function BriefPage() {
               <In to="/skills">Skills</In> — Old School and RuneScape in sequence. Early, mid, late, what to wear, afk and fast. Sailing moves — confirm that page. Wiki keeps the hour.
             </li>
             <li>
+              <In to="/quests">Quests</In> — the doors those skill pages already name. Where to start, what opens, when to leave. Diaries that change the hour sit on the same page.
+            </li>
+            <li>
               <In to="/monsters">Bestiary</In> — slayer and dungeon rooms. Not bosses. Pick Old School or RuneScape, then the room (dragons, Stronghold, Tower, Legends’ Guild). Where, task, hunt, wiki.
             </li>
             <li>

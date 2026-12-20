@@ -5,6 +5,7 @@ export const GAME_NAV = [
   ["/bosses", "Bosses"],
   ["/monsters", "Bestiary"],
   ["/skills", "Skills"],
+  ["/quests", "Quests"],
   ["/pvp", "PvP"],
   ["/clan-wars", "Clan Wars"],
 ] as const;

@@ -82,30 +82,30 @@ export type ModeSheet = {
 
 export const PVP_WILDY: ModeSheet = {
   title: "Wildy roam",
-  grid: "Body: blessed hide or barrows tank. Weapon: ice staff / sceptre. Spec: one click you can drop. Neck: jewellery on the body. Food: shark + karambwan + blighted restore.",
-  opener: "Protect Item on. Freeze. Then spec. Tele Block if they still have a tele. Smite on the roast that would drop Protect Item.",
-  wipe: "Spec into the thaw. Jewellery under the food. Skull to tag the player who already tagged you.",
+  grid: "Body: blessed hide or barrows tank. Weapon: ice staff or ancient sceptre. Spec: one click you can drop. Neck: glory or a wealth you can lose. Food: shark, karambwan, and a blighted restore.",
+  opener: "Start at the ditch north of the Edgeville bank. Protect Item on before you cross. Freeze, then spec. Tele Block if they still have a teleport. Restock at Ferox Enclave, west of that bank. Ferox is not a fight.",
+  wipe: "Spec into the thaw. Jewellery under the food. Skulling to tag the player who already tagged you. Walking north of level 30 with no teleport you will click.",
 };
 
 export const PVP_WORLD: ModeSheet = {
   title: "PvP world",
-  grid: "Same slots as wildy. Banks and marked tiles are safe. Bracket outside the Wilderness acts like depth 15; inside, depth adds 15. PJ is 16 ticks, not the wildy 20. High-risk: Protect Item is off.",
-  opener: "Same freeze rule. Do not treat a PvP-world edge like the ditch.",
-  wipe: "Using the 20-tick wildy PJ here. Chasing through a bank line.",
+  grid: "Hop to a world the hopper marks as PvP. Edgeville bank is the usual meet. Banks and the marked tiles are safe. Outside the Wilderness the bracket acts like depth 15. Inside, depth adds 15. A player can be piled off you after 16 ticks, not the Wilderness 20. On a high-risk world, Protect Item is off.",
+  opener: "Same freeze, then spec. The bank line is not the ditch. The ditch is still north of Edgeville, on every world.",
+  wipe: "Using the 20-tick Wilderness timer here. Chasing someone through the bank line. Treating Edgeville as safe because it felt safe on a normal world.",
 };
 
 export const PVP_LMS: ModeSheet = {
   title: "Last Man Standing",
-  grid: "Supplied. Safe death. Ferox lobby. Not the wildy grid.",
-  opener: "Use the island loadout. Learn freeze and eat here.",
-  wipe: "Importing a wildy risk set.",
+  grid: "Ferox Enclave. The portal is in the building west of the bank. The gear is supplied. Death is safe. This is not a Wilderness bag.",
+  opener: "Talk to the tutor and take the island loadout. Learn the freeze and the eat here, before you carry your own food north of the ditch.",
+  wipe: "Walking in with a Wilderness risk set. The minigame will not use it, and you did not need to risk it.",
 };
 
 export const PVP_BH: ModeSheet = {
   title: "Bounty Hunter",
-  grid: "Daimon's Crater. Own worlds. Coin deposit. Assigned target. Not the wildy grid.",
-  opener: "Pay a deposit you can lose. Fight the assigned name.",
-  wipe: "Walking the wildy bag into the crater.",
+  grid: "Daimon's Crater, on the bounty hunter worlds. You pay a coin deposit. You fight the name they assign. This is not a Wilderness roam.",
+  opener: "Hop to a bounty hunter world. Pay a deposit you can lose. Walk into the crater and fight that name. Leave when the fight is over.",
+  wipe: "Carrying a Wilderness bag into the crater. Fighting whoever is nearest instead of the assigned name.",
 };
 
 export const PVP_RISK = {
@@ -117,7 +117,7 @@ export const PVP_RISK = {
 export const RS3_PVP_TREE = [
   {
     q: "Did you opt in at Vala?",
-    no: "No → you are not in PvP. The RuneScape Wilderness is opted out until you speak to Vala at Edgeville. Confirm on the live wiki.",
+    no: "No → you are not in PvP. Vala stands north-east of the Edgeville bank. The Wilderness stays opted out until you speak to her. The demonic skull was removed on 20 July 2026. Do not gear for it.",
   },
   {
     q: "Is this ability a kill?",
@@ -167,23 +167,23 @@ export const RS3_PVP_METHODS: Method[] = [
 
 export const RS3_WILDY: ModeSheet = {
   title: "RuneScape Wilderness (opt-in)",
-  grid: "Risk number first. Tank that survives a stun. One style that kills. Food and a defensive on the bar. Confirm Vala and the live keep-clicks.",
-  opener: "Opt in. Protect Item. Stun or bind. Burst during the control. Do not dump into Freedom.",
-  wipe: "Opted-out PvM bag in an opted-in fight. Or a dump after they freed.",
+  grid: "Risk number first. A tank set that survives a stun. One style that kills. Food and a defensive on the bar. Vala is the door.",
+  opener: "Vala is north-east of the Edgeville bank. Speak to her, then cross the ditch. Protect Item on. Stun or bind, then burst during the control. Do not dump into Freedom. Most teleports die past level 20.",
+  wipe: "An opted-out PvM bag in an opted-in fight. A dump after they used Freedom. Walking past the teleport line with an empty defensive.",
 };
 
 export const RS3_DEATHMATCH: ModeSheet = {
   title: "Deathmatch",
-  grid: "Supplied minigame bag. Not the Wilderness grid. Confirm the live page — this is not Bounty Hunter 2016.",
-  opener: "Learn the bar here. Safe-ish practice is the point.",
-  wipe: "Importing a skulled wildy risk set.",
+  grid: "A supplied bag, if the official post still lists the minigame. It is not the Wilderness grid and it is not Bounty Hunter from 2016.",
+  opener: "If the post still lists it, learn the bar on the supplied gear. If the post says it closed, do not gear the room.",
+  wipe: "Importing a skulled Wilderness set. Or showing up for a minigame the post already closed.",
 };
 
 export const RS3_CLAN: ModeSheet = {
   title: "Clan Wars / red portal",
-  grid: "White and most portals are safe. The red portal is the unsafe one. Confirm on the wiki before you walk in.",
-  opener: "Read the portal. If it is red and you brought a bank, you already chose the wipe.",
-  wipe: "Treating the red portal like Soul Wars.",
+  grid: "The portals are in the Gamers' Grotto, north of the Falador party room, and at the Clan Wars challenge hall. White and most portals are safe. The red portal drops what you brought.",
+  opener: "Read the portal colour before you walk in. White is practice. Red is the bag.",
+  wipe: "Treating the red portal like Soul Wars. Walking a bank through a red door because the last portal was white.",
 };
 
 export const RS3_RISK = {

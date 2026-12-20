@@ -13,13 +13,15 @@ export function HiscoresLookup({
   onLevels?: (levels: Record<string, string>, edition: "OSRS" | "RS3") => void;
   bare?: boolean;
 }) {
-  const [localName, setLocalName] = useState(() => {
+  const [localName, setLocalName] = useState("");
+  useEffect(() => {
     try {
-      return window.localStorage.getItem("rs-hiscore-name") ?? "";
+      const saved = window.localStorage.getItem("rs-hiscore-name");
+      if (saved) setLocalName(saved);
     } catch {
-      return "";
+      /* private mode */
     }
-  });
+  }, []);
   const name = boundName ?? localName;
   function setName(next: string) {
     setLocalName(next);

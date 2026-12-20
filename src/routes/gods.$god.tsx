@@ -10,8 +10,13 @@ import { PlaceRail } from "@/components/place-rail";
 import { UseOnBanner } from "@/components/use-on-banner";
 import { AppLink, townPath } from "@/components/place-chip";
 import { townNote } from "@/lib/town-notes";
+import { pageMeta } from "@/lib/page-title";
 
 export const Route = createFileRoute("/gods/$god")({
+  head: ({ params }) => {
+    const god = godFromSlug(params.god);
+    return pageMeta(god ?? "God", "Two canons. The wiki keeps the hour.");
+  },
   component: GodPage,
 });
 

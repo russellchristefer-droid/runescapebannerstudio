@@ -172,5 +172,8 @@ export const CHANNELS: Channel[] = [
   { id: "kashstack", name: "KashStack", game: "rs3", twitch: "kashstack", era: "current" },
   { id: "doubleshinetv", name: "Doubleshine", game: "rs3", twitch: "doubleshinetv", era: "current" },
   { id: "weeklykiwi", name: "weeklykiwi", game: "rs3", twitch: "weeklykiwi", era: "current" },
+  { id: "theoatrix", name: "Theoatrix", game: "osrs", twitch: "theoatrix", youtube: "Theoatrix", era: "current" },
+  { id: "cloverbug69", name: "CloverBug69", game: "osrs", twitch: "cloverbug69", era: "current" },
+  { id: "only_trails", name: "Only_Trails", game: "osrs", twitch: "only_trails", youtube: "onlytrails", era: "current" },
 ];
 

@@ -18,8 +18,7 @@ export const Route = createFileRoute("/x-live")({
 
 type Badge = "live" | null;
 
-function titleLine() {
-  const saved = readDesk();
+function titleFrom(saved: { streamer?: string; world?: string; edition?: string }) {
   const name = sanitizeDisplayName(saved.streamer ?? "");
   const world = sanitizeWorld(saved.world ?? "");
   const category = saved.edition === "RS3" ? "RuneScape" : "Old School RuneScape";
@@ -78,7 +77,11 @@ function XLivePage() {
   const [titles, setTitles] = useState<Record<string, string>>({});
   const [probe, setProbe] = useState<"off" | "ok" | "down">("down");
   const [q, setQ] = useState("");
-  const title = titleLine();
+  const [title, setTitle] = useState("Display name · Old School RuneScape");
+
+  useEffect(() => {
+    setTitle(titleFrom(readDesk()));
+  }, []);
 
   useEffect(() => {
     if (import.meta.env.VITE_X_LIVE === "false") {

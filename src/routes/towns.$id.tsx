@@ -11,6 +11,7 @@ import { noticeFor } from "@/data/townNotices";
 import { citizenForSpeaker } from "@/data/citizens";
 import { streetFlipRemain, streetLine } from "@/data/streetTalk";
 import { OfficialPulse } from "@/components/official-pulse";
+import { pageMeta } from "@/lib/page-title";
 import { PlaceRail } from "@/components/place-rail";
 import { AppLink, godPath } from "@/components/place-chip";
 import { TownVisit } from "@/places/town-visit";
@@ -27,6 +28,10 @@ function townWikiLinks(title: string, loc?: Location) {
 }
 
 export const Route = createFileRoute("/towns/$id")({
+  head: ({ params }) => {
+    const note = townNote(params.id);
+    return pageMeta(note?.title ?? "Town", note ? `${note.region}. Street and still.` : "Town still and street.");
+  },
   component: TownNotePage,
 });
 

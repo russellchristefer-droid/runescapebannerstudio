@@ -26,6 +26,7 @@ export type SkillGuide = {
   words?: string;
   wiki: string;
   train: string;
+  world: string;
   moving?: boolean;
 };
 
@@ -34,9 +35,9 @@ type Note = {
   deck?: string;
   need: string;
   money: string;
-  early: string;
-  mid: string;
-  late: string;
+  early?: string;
+  mid?: string;
+  late?: string;
   wear: string;
   afk: string;
   fast: string;
@@ -60,6 +61,72 @@ function rs3Wiki(page: string) {
   return `https://runescape.wiki/w/${page}`;
 }
 
+/** What the skill is outside the game. The route below is still Gielinor. */
+const REAL_WORLD: Record<string, string> = {
+  attack:
+    "An attack is the attempt to land a hit. Accuracy is whether it connects. A heavier sword does not help if you cannot put it on the target. On this page that number is Attack.",
+  strength:
+    "Strength is how hard the hit is once it lands. A stronger swing moves more mass. The armour that adds Strength is the game's way of saying the swing got heavier.",
+  defence:
+    "Defence is how well you keep a blow from landing. Real armour spreads a hit. The number here is the chance the next swing misses you.",
+  ranged:
+    "Ranged is shooting. A real archer picks a distance so the target cannot close, and pays for every arrow. Darts, knives, and a bow are the same bill.",
+  prayer:
+    "Prayer here is a resource you spend, not a church service. The echo is an offering: you give up a bone to borrow protection for a fight. When the points run out, the protection stops.",
+  magic:
+    "A spell has a materials list. You do not get the result without the runes, the same way a recipe fails without the ingredients. The runes are the bill.",
+  runecraft:
+    "You carry a raw rock to a place that can change it. A kiln, a forge, and an altar are the same idea. The walk is the work. The pouch is how you carry more so you walk less.",
+  construction:
+    "This is carpentry. You buy boards, you build a room, and a helper who fetches the next board is a labourer. The house is yours when the rooms exist, not when the number says 99.",
+  hitpoints:
+    "Hitpoints are how much damage you can take before you fall. In life that is blood and stamina. Food is first aid. Nobody sells the number.",
+  constitution:
+    "Constitution is the same idea as hitpoints. It is how much damage you can take before you fall. Food is first aid. The number comes from fighting, not from a shop.",
+  agility:
+    "Agility is parkour. You repeat one course until the jumps are cheap, then you move to a harder course. Graceful is lighter kit, the way a runner sheds a coat.",
+  herblore:
+    "Herblore is pharmacy. The herb is the plant. The secondary is the other ingredient. The vial is the bottle. You do not have a potion until both are in it.",
+  thieving:
+    "Thieving is pickpocketing. The stun is the moment you get caught. Food is how you stay on your feet and try again. Do not practise it where someone else can kill you for the coins.",
+  crafting:
+    "Crafting is turning a raw thing into a finished one. Glass is melted sand, blown on a pipe. A hide is a skin, cut and stitched. A battlestaff is a stick with an orb fixed on the end.",
+  fletching:
+    "Fletching is making arrows and bows. A fletcher cuts a shaft, fits a head, and ties flights so the arrow flies straight. The bank chest is the bench.",
+  slayer:
+    "Slayer is a job list. A master names the creature, you go to that place, and you come back. Skipping a bad job is how a crew refuses work that does not pay.",
+  hunter:
+    "Hunter is trapping. A bird house is a nest box you check on a timer, the way a keeper checks a hive. A box trap is a live trap. You set it and you leave it.",
+  mining:
+    "Mining is taking rock out of the ground. Pay-dirt is muddy ore. A wash plant rinses the mud off, which is what the Motherlode hopper does. Amethyst is a real purple quartz. Here it is a rock you camp.",
+  smithing:
+    "Smithing is heating metal and hitting it into a shape. Coal is the fuel. A blast furnace stays hot because someone else works the bellows. Ice gloves are the game's way of saying you do not grab hot metal.",
+  fishing:
+    "Fishing is a spot, a tool, and a wait. Fly fishing is a line and a lure. A harpoon is a spear. Fish you keep is food. Fish you drop was only practice.",
+  cooking:
+    "Cooking is heat and a recipe. A hotter, cleaner range burns less of a delicate fish, which is why the kitchen matters. Wine is grape and water. Burnt food is a ruined pan.",
+  firemaking:
+    "Firemaking is starting a fire and keeping it fed. A tinderbox is flint and steel. Wintertodt is a job feeding braziers so the cold does not put them out. You do not tend a fire in a thin shirt.",
+  woodcutting:
+    "Woodcutting is felling one tree and deciding what the log is for. Oak is a timber tree. Yew is a real, slow tree, and the game treats it that way. You stay on the tree. You do not chase every sapling.",
+  farming:
+    "Farming is a calendar, not a click. Compost feeds soil and cuts disease, which is also true in a garden. A run is a lap of the beds. The crop grows while you are somewhere else.",
+  sailing:
+    "Sailing is wind, a hull, and a port. You take cargo from one dock to another, you mark the coast on a chart, and you come back. Buying a bigger hull does not replace the trip.",
+  summoning:
+    "Summoning is a working animal with a contract. The pouch is the contract. The scrolls are the orders. You keep the familiar, and it does one job.",
+  dungeoneering:
+    "Dungeoneering is an expedition. You go in with what you can carry, you keep the few things worth binding, and you leave the rest in the hole.",
+  divination:
+    "Divination is gathering a spring of energy that will not sit in a rock. You stand at the wisp. You convert it. You cannot mine it from the bank.",
+  invention:
+    "Invention is a scrapyard. You take a finished item apart, and you build a better one from the pieces. A perk is a modification. You do not invent from an empty bench.",
+  archaeology:
+    "Archaeology is a dig. You clear soil, you sift, and you restore a broken thing from the pieces. The hotspot is the trench. The material is the shard in the tray.",
+  necromancy:
+    "The word is a claim about the dead. On this page it is a combat style: a bar, a ritual site, and gear you can repair. It is not a rite outside the game.",
+};
+
 const OSRS_NOTE: Record<string, Note> = {
   attack: {
     tagline: "Melee accuracy. Crabs early. Slayer after that.",
@@ -72,6 +139,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Sand crabs and ammonite crabs. You can look away. This is not the fast road to 99.",
     fast: "Slayer, plus a dwarf cannon on tasks that allow it. Check the wiki before you fire one.",
     watch: "Do not buy a whip before you have 70 Slayer. Do not train Attack while Strength sits far behind. The hits will miss.",
+    words: "Sand crab: the Hosidius beach crab that barely hits. Ammonite crab: the bigger one on Fossil Island. Gemstone Crab: the Varlamore crab that burrows every ten minutes. Sulphur nagua: the Neypotzli fight that wants Protect from Melee. Nightmare Zone: the Yanille dream.",
+    route: [
+      {
+        band: "1–40",
+        method: "Do the Waterfall Quest if you can. Then fight sand crabs. Reset them when they stop swinging.",
+        place: "Hosidius beach, south of the town. Three crabs on one tile. If that tile is taken, rock crabs are on the Rellekka shore.",
+        click: "Click one crab. Every ten minutes they forget you. Run a few tiles away, then walk back.",
+        leave: "Leave for ammonite crabs once Bone Voyage is done. Staying on a crowded sand tile is how an hour disappears.",
+      },
+      {
+        band: "40–60",
+        method: "Fight ammonite crabs, or the Gemstone Crab if you want a quieter sit.",
+        place: "Ammonites are on Fossil Island, the north beach. The digsite pendant or the canal barge gets you there. The Gemstone Crab is in the Tlati Rainforest. Children of the Sun opens Varlamore.",
+        click: "Same crab click. The Gemstone Crab burrows about every ten minutes. Use the cave to the next hole. Do not stand on the empty tile.",
+        leave: "Leave at 60 for a real method, or earlier if you already have a Slayer master who will take you.",
+      },
+      {
+        band: "60+",
+        method: "Nightmare Zone if you want the number. Slayer if you want the drops. Sulphur naguas from 55 if you will pray.",
+        place: "Nightmare Zone is in Yanille. Talk to Dominic Onion. Sulphur naguas are in Neypotzli. That door wants 48 Slayer and the Perilous Moons progress. Scurrius, if you want to learn a boss, is in the Varrock Sewers.",
+        click: "In the dream, drink the absorption and click. On a task, wear the Slayer helmet and use the style that is behind. On a nagua, Protect from Melee stays on.",
+        leave: "Leave the crab beach. A whip still wants 70 Slayer. 99 is a cape.",
+      },
+    ],
+    inventory: "Food you will eat, the best sword you can hold, and a teleport. On a task, the Slayer helmet. In the Nightmare Zone, absorption potions, not a picnic. Leave the spare set in the bank.",
     page: "Attack",
     train: "Pay-to-play_Melee_training",
   },
@@ -86,6 +178,23 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "The same crabs. You can look away. It is slow.",
     fast: "Slayer, plus a cannon on tasks the wiki says are allowed.",
     watch: "Do not take Strength to 99 while Attack sits at 60. You will miss, then wonder why.",
+    route: [
+      {
+        band: "1–60",
+        method: "Use the same crabs as Attack. Click the Strength style when Attack is ahead.",
+        place: "Hosidius beach, then the Fossil Island ammonites. The Gemstone Crab in the Tlati Rainforest is the quiet sit.",
+        click: "One crab. Reset every ten minutes by stepping away. Keep Attack within about ten levels.",
+        leave: "Leave when the two skills are close, or at 60. A Strength number with no accuracy is a miss.",
+      },
+      {
+        band: "60+",
+        method: "Stay on the Attack door. Strength is the style you click, not a second camp.",
+        place: "Yanille for the Nightmare Zone. Neypotzli for sulphur naguas. The task the Slayer master named, not the crab beach.",
+        click: "Click the style that is behind. Wear armour that adds Strength. A Slayer helmet on a task.",
+        leave: "Leave if Strength runs twenty levels ahead of Attack. 99 is a cape.",
+      },
+    ],
+    inventory: "The same bag as Attack. Food, the sword, and Strength armour. Do not bring a second weapon to feel busy.",
     page: "Strength",
     train: "Pay-to-play_Melee_training",
   },
@@ -100,6 +209,23 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "The same crabs. Slow, and safe.",
     fast: "Slayer. Defence rises with the kill.",
     watch: "Do not fight crabs in no armour for a picture. The next real task will knock you over.",
+    route: [
+      {
+        band: "1–60",
+        method: "Fight the same crabs. Click shared so Defence rises with the other two.",
+        place: "Hosidius beach, then Fossil Island. Wear the armour you already own.",
+        click: "Shared style. Eat if the crab actually hits. Most of them do not.",
+        leave: "Leave when you can wear the next set you already paid for. Do not buy a set you cannot repair.",
+      },
+      {
+        band: "60+",
+        method: "Slayer, in armour you can repair. Nightmare Zone if the number is the only goal.",
+        place: "The task, or Yanille. Barrows armour comes from the mounds under Morytania. A fighter torso comes from the Barbarian Assault boat, east of the Outpost.",
+        click: "Eat before the next hit. Pray on the monster that requires it. Leave the bronze in the bank.",
+        leave: "Leave when you survive the trip you came to learn. 99 is a cape.",
+      },
+    ],
+    inventory: "Food, a prayer potion if the task hits, and the armour you will still be wearing at the end. A Slayer helmet on a task.",
     page: "Defence",
     train: "Pay-to-play_Melee_training",
   },
@@ -114,7 +240,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Crabs with a cheap bow. You can look away. It is slow.",
     fast: "Chinchompas. Check the wiki for the live spot and the prayer.",
     watch: "Do not throw chinchompas on a packed world. Do not buy a blowpipe with no money left for scales.",
-    words: "Chinchompa: throwing animals that hit a whole pile. Ava's device: a backpack that saves some arrows. Blowpipe: Zulrah's dart pipe. The scales are the real cost.",
+    words: "Chinchompa: throwing animals that hit a whole pile. Maniacal monkeys live in Kruk's dungeon after Monkey Madness II. Ava's device: a backpack that saves some arrows. Blowpipe: Zulrah's dart pipe. The scales are the real cost.",
+    route: [
+      {
+        band: "1–45",
+        method: "Knives or a bone crossbow on crabs, or the targets if you want a safe hour.",
+        place: "The same Hosidius or Fossil Island crabs. The Ranged Guild is in Hemenster, west of Seers' Village. Do not stand in a cow pen that other players are training in.",
+        click: "Click the crab or the target. Pick up the arrows Ava does not catch. Leave iron knives once a shortbow is honest.",
+        leave: "Leave around the mid forties, when a magic shortbow is in your hands.",
+      },
+      {
+        band: "45–70",
+        method: "Slayer with a magic shortbow or a crossbow you can afford. A cannon only on tasks that allow it.",
+        place: "Wherever the master sent you. The cannon stays in the bank if the task page says no.",
+        click: "Click the monster. Wear Ava's device. A Slayer helmet on the task.",
+        leave: "Leave the cheap knives. Leave a cannon task you cannot pay for.",
+      },
+      {
+        band: "70+",
+        method: "Chinchompas if you can hold the tile. A blowpipe on Slayer if you can pay for the scales.",
+        place: "Maniacal monkeys are in Kruk's dungeon, after Monkey Madness II. You need the greegree to pass. Black chinchompas are in the Wilderness. That is a different risk.",
+        click: "Throw into the pile, pray, eat. On a task, the blowpipe clicks the monster. Stop when the scales run out.",
+        leave: "Leave a world you cannot hold. 99 is a cape. The scales were the bill.",
+      },
+    ],
+    inventory: "Ava's device, the bow or the chins, prayer potions, and food. Blessed dragonhide. Leave the cash stack out of the Wilderness.",
     page: "Ranged",
     train: "Pay-to-play_Ranged_training",
   },
@@ -180,7 +330,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "High alchemy is the only real look-away method. It is not the fast road to 99.",
     fast: "Ice Barrage. Check the wiki for the runes and the current spot.",
     watch: "Do not burst with no prayer and no food. Do not buy Ancestral robes before you can even cast barrage.",
-    words: "Ice Burst: a freeze spell at 70 Magic that hits a pile. Ice Barrage: the same spell at 94, harder. Dust devil: a Slayer monster you can freeze.",
+    words: "Ice Burst: a freeze spell at 70 Magic that hits a pile. Ice Barrage: the same spell at 94. Dust devil: the Catacombs of Kourend, 65 Slayer. They are aggressive if you wear the bracelet. Maniacal monkey: Kruk's dungeon, after Monkey Madness II.",
+    route: [
+      {
+        band: "1–55",
+        method: "Quest the early levels. Then high alchemy, or a cheap combat spell on a crab.",
+        place: "High alchemy is at the Grand Exchange, or any bank. Crabs are the Hosidius beach. The Mage Training Arena is in the desert north of Al Kharid if you want the boots and the wand.",
+        click: "Spell, then the item or the monster. Splashing on a rat is not a method.",
+        leave: "Leave the weak bolts once you can burst. Desert Treasure is the door.",
+      },
+      {
+        band: "70–94",
+        method: "Ice Burst on a pile. Pray. Eat.",
+        place: "Dust devils in the Catacombs of Kourend. The entrance is the statue in the centre of Great Kourend. 65 Slayer. Ancient spellbook.",
+        click: "Stand where several devils are frozen together. Cast in the middle. Protect from Melee. Leave when the prayer or the food is gone.",
+        leave: "Leave for barrage at 94, or leave the catacombs if the world is packed and you have no tile.",
+      },
+      {
+        band: "94+",
+        method: "Ice Barrage on the same pile, or on monkeys if you paid for the quest.",
+        place: "The same Catacombs room, or Kruk's dungeon after Monkey Madness II.",
+        click: "Barrage, eat, barrage. The runes are the bill. When they run out, you are done.",
+        leave: "Leave when you can already cast the spell the boss wanted. 99 is a cape.",
+      },
+    ],
+    inventory: "Death, chaos, and water runes for the burst. Prayer potions. Food. A Slayer helmet on the task. An occult necklace if you own one. Leave Ancestral in the bank until barrage is already in the book.",
     page: "Magic",
     train: "Pay-to-play_Magic_training",
   },
@@ -195,7 +369,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Guardians of the Rift is a minigame. It is not look-away. The Ourania altar is clicky too.",
     fast: "Lava runes, or the blood and soul method the wiki ranks this month.",
     watch: "Do not run the Abyss with no food and a cash stack. Do not craft without a pouch once you can hold one.",
-    words: "Essence: the rock you turn into runes. Pouch: a bag that holds extra essence so you run less. Guardians of the Rift: the minigame where you feed a rift.",
+    words: "Essence: the rock you turn into runes. Pouch: a bag from the Abyss that holds extra essence. Guardians of the Rift: the minigame under the Wizards' Tower. Temple of the Eye is the portal. Lava rune: fire altar plus earth runes, with Magic Imbue.",
+    route: [
+      {
+        band: "1–27",
+        method: "Finish Rune Mysteries. Craft air runes, or enter the Rift as soon as the quest lets you.",
+        place: "The air altar is east of Falador. Guardians of the Rift starts in the basement of the Wizards' Tower, south of Draynor.",
+        click: "Essence on the altar, then run back. In the Rift, follow the guardian and mine the essence it points at.",
+        leave: "Leave plain air runs once you have a pouch and a better altar.",
+      },
+      {
+        band: "27–77",
+        method: "Lava runes if you will watch every click. The Rift if you want the outfit and a calmer lap.",
+        place: "The fire altar is in Al Kharid, down the dungeon by the palace. Earth runes go in the pouch. Magic Imbue is the Lunar spell. The Rift is still the Wizards' Tower basement.",
+        click: "Fill the pouches, enter, craft, bank, repeat. Both hands. An unfilled pouch is a wasted run.",
+        leave: "Leave lavas the day you stop watching the clicks. The Rift is still there.",
+      },
+      {
+        band: "77+",
+        method: "Blood runes, then soul runes, or stay in the Rift.",
+        place: "The blood altar is in Arceuus, on Zeah. The soul altar is at 90. The Rift does not move.",
+        click: "Pouch, altar, bank. A stamina potion if the run is long.",
+        leave: "Leave the Abyss if you walked in with a cash stack and no food. 99 is a cape.",
+      },
+    ],
+    inventory: "Essence, the pouches you can hold, a stamina potion, and the Raiments of the Eye if you own them. At the Abyss, food and nothing you mind losing.",
     page: "Runecraft",
   },
   construction: {
@@ -209,7 +407,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "This is not look-away. Mahogany Homes is slower and kinder.",
     fast: "Mahogany tables, or the bench the wiki ranks. Check the price first.",
     watch: "Do not build with no servant once you can hire one. Do not buy mahogany at level 40.",
-    words: "Plank: a board you buy, then build. Servant: a helper in your house who fetches more. Mahogany Homes: slower contracts in other people's houses.",
+    words: "Plank: a board you buy, then build. Servant: the butler in your house who fetches more. A demon butler is the fast one. Mahogany Homes: contracts from Amy in Falador. The houses are in Falador, Varrock, East Ardougne, and Hosidius.",
+    route: [
+      {
+        band: "1–33",
+        method: "Build oak larders or chairs. Do the construction quests before you buy a mountain of planks.",
+        place: "Your own house. The Rimmington portal is the usual door. A house teleport tablet or a redirect from the jewellery box, once you have one.",
+        click: "Build, remove, build. Send the servant when you can pay one. Unnoted planks only.",
+        leave: "Leave the cheap chairs when oak larders are open.",
+      },
+      {
+        band: "33–52",
+        method: "Oak larders, with a butler if you can pay the wage.",
+        place: "Same house. The servant's money stays in the money pouch, not on the floor.",
+        click: "Build, call the servant, build again. A crystal saw helps if you own one.",
+        leave: "Leave for Mahogany Homes if the plank bill is the problem. Leave for mahogany tables only when you can afford the pile.",
+      },
+      {
+        band: "52+",
+        method: "Mahogany Homes if you want the cheaper hour. Mahogany tables if you want the fast one.",
+        place: "Amy is in Falador, east of the gem stall. Her contracts send you to Falador, Varrock, East Ardougne, and Hosidius. Tables stay in your own house.",
+        click: "Take the contract, tele to the house, build what she named, return. Or build, call the butler, build.",
+        leave: "Leave when the rooms you wanted exist. 99 is a cape.",
+      },
+    ],
+    inventory: "The planks for this trip, a hammer, a saw, and the servant's wage. A Falador teleport for Homes. Leave the spare mahogany in the bank until the level says you can use it.",
     page: "Construction",
   },
   hitpoints: {
@@ -237,7 +459,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "None. You click every jump.",
     fast: "The Hallowed Sepulchre. Check the wiki for which floor your level opens.",
     watch: "Do not call floor one at level 52 the road to 99. Do not buy Brimhaven tickets with no token plan.",
-    words: "Rooftop: a city course you lap for marks. Graceful: the light outfit those marks buy. Hallowed Sepulchre: the hard course in Darkmeyer.",
+    words: "Rooftop: a city course you lap for marks of grace. Graceful: the light outfit those marks buy. Hallowed Sepulchre: the timed floors under Darkmeyer. You take a hallowed mark to the entrance.",
+    route: [
+      {
+        band: "1–40",
+        method: "Run the rooftop you can finish without falling every lap.",
+        place: "Draynor Village from 10, Al Kharid from 20, Varrock from 30. Start at the course icon, not in the middle of the roofs.",
+        click: "Click each obstacle in order. Pick up the mark of grace when it spawns. Eat the failure and start again.",
+        leave: "Leave for the Canifis rooftop at 40. The earlier roofs are how you learn the click, not how you reach 99.",
+      },
+      {
+        band: "40–62",
+        method: "Canifis until the marks feel done, then Seers' Village if the hard diary is finished.",
+        place: "Canifis, by the pub. Seers' Village, behind the bank, only after the Kandarin hard diary. Falador is the rooftop if Seers' is not open yet.",
+        click: "Same lap. Bank the marks. Buy Graceful pieces before you buy amylase.",
+        leave: "Leave when you can enter the Hallowed Sepulchre and mean it. Floor one opens at 52. People start calling it the method at 62.",
+      },
+      {
+        band: "62–92",
+        method: "Run the Sepulchre floor you can clear. Fall back to a rooftop on the days you will not watch.",
+        place: "Darkmeyer. The entrance takes a hallowed mark. Each floor is a level gate. Do not open a floor you cannot finish.",
+        click: "Cross the obstacles, loot the coffins you can reach, and leave before the floor ends you. A ring of endurance comes later. It is not the first purchase.",
+        leave: "Leave a floor you fail more than you finish. Ardougne rooftop is the simpler click if you want marks instead.",
+      },
+    ],
+    inventory: "Graceful once you own it, a stamina potion, and food for the Sepulchre. Leave the cash stack in the bank. Bring the hallowed mark.",
     page: "Agility",
   },
   herblore: {
@@ -251,7 +497,38 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "None. You mix, or you are not training.",
     fast: "The potion the wiki ranks this month. Secondaries already in the bank.",
     watch: "Do not buy a 99 of herbs with no secondaries. Do not clean ten thousand grimy herbs and call it Herblore.",
-    words: "Secondary: the extra item a potion needs, like an eye or a dust. Grimy: an uncleaned herb. Clean it, then mix it.",
+    words: "Secondary: the extra item a potion needs, like an eye or a dust. Grimy: an uncleaned herb. Clean it, then mix it. Mastering Mixology: the Aldarin lab. You bring herbs. The minigame supplies the rest.",
+    route: [
+      {
+        band: "1–38",
+        method: "Do Druidic Ritual, then mix the potions you will drink. Attack, strength, and energy are enough.",
+        place: "Any bank. The Grand Exchange bank is the short walk. Clean the herb, add it to a vial of water, then add the secondary.",
+        click: "One inventory, bank it, repeat. Cleaning a grimy herb with no secondary is not the skill.",
+        leave: "Leave when prayer potions open. That is the first potion most accounts actually use.",
+      },
+      {
+        band: "38–60",
+        method: "Mix prayer potions, then super restores and the super set you will drink or sell.",
+        place: "Same bank. Buy the secondary before you buy the herb stack. An eye of newt with no guam is a plan. A guam stack with no eye is not.",
+        click: "Preset the inventory if you have one. Do not open the guide between bags.",
+        leave: "Leave for Mastering Mixology at 60 if you are short of secondaries, or stay on potions if you already own them.",
+      },
+      {
+        band: "60–81",
+        method: "Mastering Mixology if you want the goggles and the amulet, or keep mixing the super potions.",
+        place: "Aldarin, on Varlamore. Children of the Sun opens the city. You bring herbs. The lab does not ask for the usual secondary pile.",
+        click: "Follow the order the station asks. Bank the herbs between rounds. This is not a look-away click.",
+        leave: "Leave when you have the rewards, or at 81 if you would rather make Saradomin brews.",
+      },
+      {
+        band: "81+",
+        method: "Saradomin brews are the usual fast hour. Super combat potions are the hour that pays you back in potions you use.",
+        place: "The bank. Toadflax and crushed nests for the brews. The nests are the part people forget to buy.",
+        click: "Mix until the secondary runs out. Then stop. Do not clean the leftover herbs and call the hour finished.",
+        leave: "Stop at the level your potions needed. 99 is a cape.",
+      },
+    ],
+    inventory: "Vials of water, the clean herb, and the secondary, in that order. At Aldarin, bring the herbs and leave the secondaries in the bank. An amulet of chemistry can save a dose. It does not replace the secondary.",
     page: "Herblore",
   },
   thieving: {
@@ -265,7 +542,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "None. Knights are a click.",
     fast: "Elves, or whoever the wiki ranks this month.",
     watch: "Do not pickpocket elves with no food. Do not blackjack on a phone if you cannot hit the timing.",
-    words: "Stun: the slap that stops you. Eat before the next one. Knight: the Ardougne guard by the bank. Elf: the late pocket in Prifddinas.",
+    words: "Stun: the slap that stops you. Eat, then click again. Knight: the Ardougne guard in the north-east bank corner. Elf: the two elves by the house at the north end of Prifddinas. Blackjack: a timed knockout in Pollnivneach. Skip it if you cannot hit the rhythm.",
+    route: [
+      {
+        band: "1–55",
+        method: "Pickpocket the person who stuns you least. Men, then warriors, then master farmers if you want seeds.",
+        place: "Men in Lumbridge. Warriors in the guild or Varrock. Master farmers in Draynor, by the market. Fruit stalls in Hosidius are the other early click.",
+        click: "Click the person. Eat when the stun lands. Do not stand in a crowd of guards.",
+        leave: "Leave for Ardougne knights when you can survive the stun. The hard diary is what makes the knight worth it.",
+      },
+      {
+        band: "55–85",
+        method: "Ardougne knights, with the diary. Pyramid Plunder if you want the sceptre chance instead of coins.",
+        place: "East Ardougne, north-east bank. Stand in the corner so the knight does not walk you into the street. Pyramid Plunder is in Sophanem.",
+        click: "Click, eat, click. A dodgy necklace eats some of the stuns. Food is still the plan.",
+        leave: "Leave for elves when Prifddinas is open and you have food for the stun.",
+      },
+      {
+        band: "85+",
+        method: "Elves. Knights if you want a slower, richer-feeling click and you already have the diary.",
+        place: "Prifddinas, north side, the house with two elves who do not wander off. Bring a teleport.",
+        click: "Click one elf. Eat the stun. Click again. Leave when the food is gone, not when you are out of health.",
+        leave: "Stop if you have no food. The stun will finish the trip for you.",
+      },
+    ],
+    inventory: "Food you will eat, a dodgy necklace, and the rogue outfit if you own it. It can double a pick. Leave the cash stack in the bank before you start.",
     page: "Thieving",
   },
   crafting: {
@@ -305,7 +606,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Some tasks, like dust devils with prayer. Not the whole 99.",
     fast: "A skip list, a cannon, and the burst tasks. Check the wiki table.",
     watch: "Do not boost points with Turael at 80 Slayer and call that the plan. Do not take every Konar task with no points.",
-    words: "Task: the monster a master tells you to kill. Skip: spend points to cancel a bad one. Block: lock a monster out of the list.",
+    words: "Task: the monster a master tells you to kill. Skip: spend points to cancel a bad one. Block: lock a monster out of the list. Turael is in Burthorpe. Mazchna is in Canifis. Vannaka is at the Edgeville dungeon. Konar is on Mount Karuulm. Nieve, or Steve, is in the Tree Gnome Stronghold. Duradel is upstairs in Shilo Village.",
+    route: [
+      {
+        band: "1–50",
+        method: "Points first, then a master you can reach. Turael is a point tool, not the skill.",
+        place: "Turael in Burthorpe. Mazchna in Canifis, after Priest in Peril. Vannaka at the Edgeville dungeon entrance.",
+        click: "Take the task, go to the place he named, kill that many, return. Skip only when you have the points.",
+        leave: "Leave Turael once a better master will take you. Do not farm him at 80 and call it Slayer.",
+      },
+      {
+        band: "50–85",
+        method: "Nieve or Steve, or Konar if you want her keys and you can stand her locations.",
+        place: "Nieve is in the Tree Gnome Stronghold, by the cave. Steve replaces her after Monkey Madness II. Konar is on Mount Karuulm, on Zeah.",
+        click: "Helmet on. Cannon only where the task allows it. Burst only on the dust devils and the nechryael.",
+        leave: "Leave a task the block list already named. Spend the points before you take another bad one.",
+      },
+      {
+        band: "85+",
+        method: "Duradel. Konar only on the days you still want the keys.",
+        place: "Duradel is upstairs in Shilo Village. The cart from Brimhaven is the door, after the quest.",
+        click: "Same task loop. The good tasks are where the cannon or the burst pays. The bad ones get blocked.",
+        leave: "Leave Laniakea to RuneScape. She is not on this client. 99 is a cape.",
+      },
+    ],
+    inventory: "A Slayer helmet, the weapon for the task, food, and a cannon with balls if the task allows it. A house teleport or a fairy ring for the walk back.",
     page: "Slayer",
   },
   hunter: {
@@ -319,7 +644,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Bird houses are a timer. You set them and walk away. Box traps are only half look-away.",
     fast: "Black chinchompas, or whoever the wiki ranks.",
     watch: "Do not hunt black chinchompas with a cash stack. Do not forget the bird house clock.",
-    words: "Bird house: a Fossil Island box you fill and come back to. Chinchompa: an animal you sell or throw. Black ones live in the Wilderness.",
+    words: "Bird house: a box on Fossil Island. You fill it with seeds and come back. Clockworks come from the hunter shop on the island. Chinchompa: a box-trap animal. Red ones are in the Feldip Hills. Black ones are in the Wilderness. Herbiboar: the trail on Fossil Island from 80.",
+    route: [
+      {
+        band: "1–29",
+        method: "Bird snares, then the first bird houses the day Fossil Island is open.",
+        place: "Crimson swifts in the Feldip Hills. Bird houses on Fossil Island: north of the museum, the mushroom forest, the tar swamp, and the verdant valley. The digsite pendant or the canal boat gets you there.",
+        click: "Empty the house, put in ten seeds, reset it, leave. Come back when the hour is up. Do not stand and watch a bird house.",
+        leave: "Leave the swifts once the houses are on a timer. The houses are the early skill.",
+      },
+      {
+        band: "29–80",
+        method: "Keep the bird house lap. Add red chinchompas if you want a camp.",
+        place: "Same four Fossil Island houses. Red chinchompas in the Feldip Hills, south of the gnome glider. Box traps in a line you can see.",
+        click: "Lay the trap, reset it when it falls, pick up the animal. If you cannot see the far trap, the line is too long.",
+        leave: "Leave for herbiboar at 80 if you want herbs. Leave for black chinchompas only if you already decided the Wilderness is acceptable.",
+      },
+      {
+        band: "80+",
+        method: "Herbiboar, or black chinchompas in cheap gear. Bird houses still run underneath either one.",
+        place: "Herbiboar starts on Fossil Island, by the mushrooms. Black chinchompas are in the Wilderness, level 32, south of the bone yard. Wear nothing you will miss.",
+        click: "Follow the trail and catch the boar, or click the traps and teleport the moment another player arrives.",
+        leave: "Leave the Wilderness with the tele, not after one more trap. 99 is a cape. The bird house clock still matters.",
+      },
+    ],
+    inventory: "Bird houses: a clockwork, a hammer, a chisel, and the seeds. Box traps for chinchompas, and cheap gear in the Wilderness. Leave the cash stack in the bank.",
     page: "Hunter",
   },
   mining: {
@@ -384,7 +733,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "The Foundry is a minigame. The Blast Furnace is clicks.",
     fast: "The bar the wiki ranks at your level.",
     watch: "Do not smith rune platebodies on a normal furnace. Do not use the Blast Furnace with no coal bag.",
-    words: "Blast Furnace: the fast dwarf furnace in Keldagrim. Coal bag: a Motherlode bag that holds extra coal. Giants' Foundry: the sword minigame.",
+    words: "Blast Furnace: the dwarf furnace in Keldagrim. The Giant Dwarf lets you in without the entrance fee fight. Coal bag: the Motherlode bag that holds extra coal. Ice gloves: so you can grab the hot bars. Giants' Foundry: the sword minigame south of the Kebos desert, from Sleeping Giants.",
+    route: [
+      {
+        band: "1–30",
+        method: "Do The Knight's Sword and The Giant Dwarf if you can. Smith the bronze and iron you already mined.",
+        place: "A furnace next to a bank. Edgeville or Falador. Then the anvil. Do not walk a bronze bar across the map.",
+        click: "Ore on the furnace, bar on the anvil. One inventory.",
+        leave: "Leave the normal furnace as soon as the Blast Furnace or the Foundry will take you.",
+      },
+      {
+        band: "30–70",
+        method: "Blast Furnace for bars, or Giants' Foundry for the sword game. Pick one.",
+        place: "Blast Furnace is in Keldagrim, east of the marketplace. Foundry is south of the Kebos Lowlands, past the quest.",
+        click: "At the furnace, keep the coal bag full and take the bars with ice gloves. At the Foundry, follow the mould the score wants.",
+        leave: "Leave platebodies on a village anvil. They are how an hour disappears.",
+      },
+      {
+        band: "70+",
+        method: "Adamant and rune at the Blast Furnace, or the Foundry sword the score still likes.",
+        place: "Same furnace. Same foundry. The coal bag is not optional once the bars get hungry.",
+        click: "Refill the bag, smelt, bank. Do not smith the bars into platebodies unless you need the item.",
+        leave: "Stop when you can make the gear you came for. 99 is a cape.",
+      },
+    ],
+    inventory: "Coal bag, ice gloves, the smiths' outfit if you have it, and the ore for this trip. Leave a second hammer in the bank.",
     page: "Smithing",
   },
   fishing: {
@@ -398,7 +771,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Lobsters, monkfish, and sharks next to a bank. You can look away. It is slow.",
     fast: "Barbarian fishing, or the tick method on the wiki if you will actually tick.",
     watch: "Do not fish lobsters to 99 and call it a plan. Do not stand on minnows with no food in a crowd.",
-    words: "Barbarian fishing: leaping fish you cut for levels, not dinner. Minnow: a small fish you trade for sharks. 2-tick: a fast click. Skip it if you will not watch.",
+    words: "Barbarian fishing: leaping fish at Otto's Grotto, south of the Barbarian Outpost. You cut them. You do not cook them. Minnow: the shoal west of the Fishing Guild. You trade the minnows for sharks. Anglerfish: Port Piscarilius, on Zeah. Infernal eel: the lava at Mor Ul Rek.",
+    route: [
+      {
+        band: "1–48",
+        method: "Do the fishing quests, then fly fish or catch lobsters next to a bank.",
+        place: "Trout and salmon at Barbarian Village, or the river west of Lumbridge. Lobsters at Musa Point, Catherby, or the Fishing Guild.",
+        click: "Click the spot until the bag is full. Bank. Do not drop trout if you still need food.",
+        leave: "Leave shrimp the day trout is open. Leave the slow lobster camp when barbarian fishing is available and you want levels.",
+      },
+      {
+        band: "48–82",
+        method: "Barbarian fishing if you want the level. Monkfish or karambwans if you want food.",
+        place: "Otto's Grotto for the leaping fish. You need his lesson, 15 Agility, and 15 Strength. Monkfish are at the Piscatoris Fishing Colony. Karambwans are on the north-east corner of Karamja after the quest.",
+        click: "At Otto's, click the spot and drop the fish. Cut them if you want the Strength and Agility. At a food spot, fill the bag and bank.",
+        leave: "Leave Otto's if the point of the hour was dinner. Leave lobsters either way.",
+      },
+      {
+        band: "82+",
+        method: "Minnows, anglerfish, or infernal eels. Pick one and stay.",
+        place: "Minnows west of the Fishing Guild, and you need full angler's. Anglerfish on the Piscarilius docks. Infernal eels in Mor Ul Rek, with ice gloves and a fireproof hand.",
+        click: "Click, bank, repeat. Do not start 2-tick harpooning unless you will watch every click.",
+        leave: "Leave a shoal that is packed and you have no food. 99 is a cape. The fish you can cook is the reason.",
+      },
+    ],
+    inventory: "The tool for the spot: a fly rod and feathers, a lobster pot and bait, a barbarian rod, or the infernal harpoon. Angler's outfit from the Temple Trawler if you have it. A fish barrel if you own one. Leave the second harpoon in the bank.",
     page: "Fishing",
   },
   cooking: {
@@ -412,7 +809,31 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "The Hosidius range is a light click. You still click each bag.",
     fast: "One-tick karambwans. Only if you will watch the clicks.",
     watch: "Do not cook sharks on the Lumbridge range. Do not start wines with no jugs.",
-    words: "Hosidius kitchen: the range that burns less food. Wine: a jug of water and a grape. One-tick: a fast cook rhythm. Skip it if you will not watch.",
+    words: "Hosidius kitchen: the range in the house south of the town square. It burns less. Cooking gauntlets: Family Crest. They burn less too. Wine: a jug of water used on a grape, at a bank, not on a range. Karambwan: the fish you cook one at a time if you want the fast click.",
+    route: [
+      {
+        band: "1–40",
+        method: "Cook the fish you caught. Do not buy a pile of sharks to burn them.",
+        place: "Any range next to a bank. The one in the Hosidius kitchen is the one to walk to as soon as you can.",
+        click: "Use the fish on the range. Bank the cooked ones. Drop the burnt ones and do not count them as food.",
+        leave: "Leave a range that still burns most of the bag. Move the same fish to Hosidius.",
+      },
+      {
+        band: "40–80",
+        method: "Trout, then swordfish or monkfish, on the Hosidius range. Wines if you bought grapes and jugs.",
+        place: "Hosidius kitchen. Wines are at a bank, not on the range. Grand Exchange is the short walk.",
+        click: "One bag on the range, bank, repeat. For wine, use the jug on the grape fourteen times and wait.",
+        leave: "Leave Lumbridge castle for anything you meant to eat. Leave wines if you have no jugs.",
+      },
+      {
+        band: "80+",
+        method: "Sharks, anglerfish, or karambwans. Wines if the grapes are cheap and you want the hour to move.",
+        place: "Still Hosidius for the fish. Still the bank for the wine. Gauntlets on.",
+        click: "Cook the bag. One-tick karambwans only if you will watch every click. Otherwise cook them the normal way.",
+        leave: "Stop when you have the food your trips needed. 99 is a cape.",
+      },
+    ],
+    inventory: "Raw fish, or jugs of water and grapes. Cooking gauntlets. A bank preset. Leave the chef's hat. It does not change the burn.",
     page: "Cooking",
   },
   firemaking: {
@@ -426,7 +847,24 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Wintertodt is a minigame. You cannot look away.",
     fast: "Wintertodt, the way the wiki lists the crates this month.",
     watch: "Do not walk into Wintertodt in robes. Do not burn magic logs on the ground and call it 99.",
-    words: "Wintertodt: the cold boss. You feed braziers. Warmth: clothes that stop the cold eating you. Roots: the logs you chop between hits.",
+    words: "Wintertodt: the cold boss on the Northern Tundras of Great Kourend. A games necklace teleports to Wintertodt. Brazier: the fire you feed. Roots: the bruma logs you chop between hits. Warm clothes: a clue-hunter piece, a santa hat, a staff of fire, or the other warm slots. Four pieces is the usual set.",
+    route: [
+      {
+        band: "1–50",
+        method: "Burn the logs you already have. Do not buy a 99 of maples for this stretch.",
+        place: "A bank with a tinderbox. Grand Exchange, or the Woodcutting Guild later. Light the log, drop the line if you are burning on the ground.",
+        click: "Tinderbox on the log. One inventory, bank, repeat.",
+        leave: "Leave the day you hit 50. Wintertodt is the job.",
+      },
+      {
+        band: "50–99",
+        method: "Feed the braziers. Chop bruma roots between the cold hits. Fletch the roots if you want the extra.",
+        place: "Northern Tundras, Great Kourend. Games necklace to Wintertodt, then the doors. Stand on one brazier and stay with it.",
+        click: "Fix the brazier, light it, feed it, chop when it is full, heal when the cold hits. A rejuvenation potion is in the crate by the door.",
+        leave: "Leave if you walked in wearing robes. Four warm items, an axe, and food. That is the kit. 99 is still just the cape.",
+      },
+    ],
+    inventory: "Warm clothes in four slots, an axe, food or wines, and a games necklace. The braziers supply the fire. You do not need your own tinderbox once they are lit.",
     page: "Firemaking",
     train: "Wintertodt",
     wikiPage: "Wintertodt",
@@ -442,7 +880,38 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "Redwoods and yews. You can look away.",
     fast: "Teaks, or the forestry spot the wiki ranks.",
     watch: "Do not chop normal trees to 99. Do not join Forestry with no axe special if the event wants one.",
-    words: "Forestry: extra events on a busy tree. You stay on your tree. Redwood: the late guild tree you can look away from. Sulliuscep: mushroom trees on Fossil Island.",
+    words: "Forestry: events that start when enough people chop the same tree. You stay on your tree and join the event. Redwood: the guild trees you can look away from. Sulliuscep: the mushroom trees in the Tar Swamp on Fossil Island.",
+    route: [
+      {
+        band: "1–35",
+        method: "Chop oaks, then willows. Drop the logs if you only want the level. Bank them if you will fletch or burn them.",
+        place: "Oaks west of Varrock, or south of Lumbridge. Willows behind Draynor bank, and the ones by the Barbarian Outpost.",
+        click: "Click the tree. When it falls, click the next one on the same tile. Do not run to a normal tree because it is closer.",
+        leave: "Leave normal trees the day oaks are open. Leave oaks when willows are honest.",
+      },
+      {
+        band: "35–60",
+        method: "Teaks if you want speed. Maples if you want a calmer tree. Yews if you want the log to be worth picking up.",
+        place: "Teaks in the Hardwood Grove on Ape Atoll, or on Fossil Island if you have the access. Maples behind the Seers' Village bank. Yews south of Falador, or in the Woodcutting Guild once you are 60.",
+        click: "Camp one tree. Pick up a bird nest. Ignore a tree that is always taken.",
+        leave: "Leave for the Woodcutting Guild at 60. The invisible boost and the bank are why.",
+      },
+      {
+        band: "60–90",
+        method: "Yews or magics in the guild, sulliusceps if you want a walk, teaks if you want the hour to move.",
+        place: "Woodcutting Guild, south-west of Hosidius. Sulliusceps are on Fossil Island, in the swamp. Redwoods are not open yet.",
+        click: "Chop, bank or drop, and step into a Forestry event if one starts on your world. You still need an axe.",
+        leave: "Leave for redwoods at 90 if you want to look away. Stay on teaks if you want the faster cut.",
+      },
+      {
+        band: "90+",
+        method: "Redwoods. Forestry on top if the world is busy.",
+        place: "The redwood fence in the Woodcutting Guild. The bank is downstairs.",
+        click: "Click the tree. Look away. Come back when it falls. Join the event, then go back to the same tree.",
+        leave: "99 is a cape. The guild tree was the job.",
+      },
+    ],
+    inventory: "The best axe you can use, a knife if you will fletch on the spot, and the forestry kit only when an event asks. Leave a second axe in the bank.",
     page: "Woodcutting",
   },
   farming: {
@@ -456,25 +925,80 @@ const OSRS_NOTE: Record<string, Note> = {
     afk: "The crop grows while you are gone. The run itself is a few clicks.",
     fast: "Tithe Farm. Check the wiki for the current fruit.",
     watch: "Do not farm with no compost. Do not buy a 99 of dragonfruit seeds with no patch order.",
-    words: "Run: visit every patch, plant, and leave. Compost: the bucket that stops disease. Tithe Farm: one field you stay in for levels, not coins.",
+    words: "Run: one lap of the patches, then you leave. Ultracompost: the bucket that stops most disease. Tithe Farm: the Hosidius field you stay in for levels, not for coins. Magic secateurs: the clippers from Fairy Tale I.",
+    route: [
+      {
+        band: "1–38",
+        method: "Do the farming quests, then plant the crop you will actually come back for. Hops are a fair start. Herbs are the crop that pays.",
+        place: "Start at the Falador herb patch, south of the city, and the allotments west of the tree. Add Catherby and Ardougne when the teles exist. Compost every patch before the seed.",
+        click: "Rake if it is weeds, compost, seed, pay the gardener or leave. Write the order down and use the same lap every time.",
+        leave: "Leave any patch you planted with no compost. It will die and you will call the skill random.",
+      },
+      {
+        band: "38–65",
+        method: "Herb runs on a timer. Fruit trees when you can afford the sapling. Tithe Farm if you want to sit in one field.",
+        place: "Hosidius, Farming Guild at 45, then the Harmony Island and Trollheim patches when the quests open them. Tithe Farm is the field in Hosidius.",
+        click: "Tele, compost, seed, next patch. A fruit tree is a sapling in a pot first, then a payment to the gardener.",
+        leave: "Leave allotments if you do not need the food. They are a walk, not a wage.",
+      },
+      {
+        band: "65+",
+        method: "Trees, fruit trees, hardwoods, and the herb lap. One order. Same hour of the day if you can.",
+        place: "Tree patches at Lumbridge, Varrock, Falador, Taverley, and the guild. Hardwoods are on Fossil Island. Herbs stay on the old lap.",
+        click: "Check health, pay or compost, plant, leave. The crop grows while you do something else.",
+        leave: "Stop adding patches you will skip. A lap you do not finish is how seeds vanish.",
+      },
+    ],
+    inventory: "Ultracompost or a bottomless bucket, the seeds for this lap, a spade, a rake, magic secateurs, and the teleport for the next patch. Leave the rest of the seed vault in the bank.",
     page: "Farming",
   },
   sailing: {
-    tagline: "Start at Pandemonium. Confirm the live training page before you buy supplies.",
-    need: "Start at Pandemonium. That is the port. Do the tutorial before you buy a boat full of supplies.",
-    money: "Do not buy a bank of materials until the live wiki says the method still exists.",
-    early: "Do the tutorial and the first jobs on Pandemonium. Stand where the tutorial puts you. Click the job it names. Leave any video that is older than the last patch.",
-    mid: "Use the job the official training page lists at your level. Stand on that dock. Click the action the page names. Leave any route this site invented.",
-    late: "Follow the live page again. It names the ship and the job. Stand there. Click that job.",
-    wear: "Wear what the live page lists. Do not copy a kit from the week the skill launched.",
-    afk: "Check the wiki. This page will not guess.",
-    fast: "Check the wiki. The fast job is still moving.",
-    watch: "Do not treat a launch-week blog as the road to 99.",
-    words: "Pandemonium: the port where Sailing starts. Voyage: a trip the game gives you. Facility: a building on the dock.",
+    tagline: "Port Sarim, then cargo and a chart. Trials after 30.",
+    deck: "Sailing is a boat, a dock, and a job. This page is Old School. You start with Will and Anne at Port Sarim. You do not buy a hull and sit in it.",
+    need: "Talk to Will and Anne on the Port Sarim docks and finish Pandemonium. That gives you a raft. Prying Times, at 12, gives the crowbar a lot of charting wants. Current Affairs wants 22.",
+    money: "Courier tasks pay a little. The boat facilities are the real bill. Do not buy a stack of hull parts before the early quests are done. Salvage from wrecks starts at 15.",
+    words: "Pandemonium: the island hub, reached from the Port Sarim quest. Chart: a mark on the coast you sail to and record. Courier: cargo from one port to another. Barracuda Trial: a timed course. Tempor Tantrum is 30, Jubbly Jive is 55, Gwenith Glide is 72.",
+    wear: "Use the captain's log in the cargo hold. Upgrade the boat when a task or a trial asks, not because a shop is open.",
+    afk: "None. You steer, you dock, and you hand the cargo over.",
+    fast: "Chart and courier to 30, then the Barracuda Trial you can clear. Gwenith Glide is the late one.",
+    watch: "Do not sail past a chart node because the cargo feels urgent. Do not copy a launch-week shopping list.",
+    route: [
+      {
+        band: "1–15",
+        method: "Finish Pandemonium. Take courier tasks. Hit every sea chart you sail past.",
+        place: "Port Sarim docks, then The Pandemonium. Early cargo runs back to Port Sarim. Musa Point opens around 10. Land's End pays a bit more and sits further out.",
+        click: "Open the notice board, take the task, sail, dock, deliver. Use the spyglass when the chart asks.",
+        leave: "Leave the raft jobs once you can build a skiff and salvage a wreck. That door is 15.",
+      },
+      {
+        band: "15–30",
+        method: "Salvage shipwrecks on the way, keep the courier runs, and finish the charting you can already reach.",
+        place: "The same ports, plus wrecks on the route. Do not detour into an ocean your boat cannot cross.",
+        click: "Trim the sails, stop at the wreck, then finish the delivery. Two tasks at once, from 7, is the point of the lap.",
+        leave: "Leave for the first Barracuda Trial at 30. That is The Tempor Tantrum.",
+      },
+      {
+        band: "30–72",
+        method: "Run the trial you have unlocked, and keep courier work when you want a calmer hour.",
+        place: "Tempor Tantrum at 30. Jubbly Jive at 55. Gwenith Glide at 72, and that one wants Regicide.",
+        click: "Clear the rank you can finish. Swordfish, then Shark, then Marlin. A failed time is a lap, not a new boat.",
+        leave: "Leave a trial you cannot clear. Go back to cargo until the next rank is honest.",
+      },
+      {
+        band: "72+",
+        method: "Stay on Gwenith Glide if you want the fast hour. Courier routes out to the later ports if you want to look at the sea.",
+        place: "The trial, or the port the task names. Rellekka and Lunar Isle are late courier water, not a substitute for a trial you can already do.",
+        click: "Same dock, same chart, same delivery. Upgrade the facility the task is failing on.",
+        leave: "99 is a cape. The trials and the ports you use are the skill.",
+      },
+    ],
+    inventory: "Captain's log, the crowbar from Prying Times once you have it, and the cargo the task named. Leave spare hull kits in the bank.",
+    iron: "You build the boat from what you gather. Charting and courier tasks do not need a shop. Salvage is your materials.",
+    stop: "30 opens the first trial. 55 and 72 open the next two. Stop when the voyage you came for is open. 99 is a cape.",
+    mistakes: "Do not buy a bank of boat parts before Pandemonium is finished. Do not skip the chart nodes. Do not treat a launch-week list as the road.",
     page: "Sailing",
     train: "Sailing_training",
-    wikiPage: "Sailing_training",
-    moving: true,
+    wikiPage: "Sailing",
   },
 };
 
@@ -549,6 +1073,30 @@ const RS3_NOTE: Record<string, Note> = {
     afk: "None. You click the bone.",
     fast: "The bone the wiki ranks, both burners lit, and a bank preset.",
     watch: "Do not copy the Old School chaos altar onto this page. Do not offer bones with the burners out.",
+    route: [
+      {
+        band: "1–50",
+        method: "Do the prayer quests. Offer big bones on a lit altar.",
+        place: "The Lumbridge chapel, or the Edgeville monastery altar. A player-owned house chapel once you can light one.",
+        click: "One bone, then offer. Both burners lit if it is a gilded altar. An unlit altar is a worse altar.",
+        leave: "Leave when protection prayers are on. Do not buy a 99 of bones before the quest that opens curses.",
+      },
+      {
+        band: "50–92",
+        method: "Dragon bones on a gilded altar, or cleansing crystals if you are in Prifddinas.",
+        place: "Your house, or a friend's house with the burners lit. Cleansing crystals are at the Hefin cathedral in Prifddinas, after Plague's End.",
+        click: "Offer the bag. At Hefin, offer a crystal and stand in the light. Do not walk into the Wilderness. That altar is the other game.",
+        leave: "Leave for The Temple at Senntisten when you want curses. The bones do not unlock the book.",
+      },
+      {
+        band: "92+",
+        method: "Curses, then the bone or the crystal you will actually use. Soul Split is the reason most people stay.",
+        place: "Same house altar, or the Hefin cathedral. War's Retreat is for the boss trips, not the bone pile.",
+        click: "Offer, or stand in the Hefin light. Unlock the curse on the list. A bone does not press the button for you.",
+        leave: "Stop when Soul Split is on and the trips you do can use it. 99 is a cape.",
+      },
+    ],
+    inventory: "Bones that are not noted, and clean marrentill if the burners need it. At Hefin, cleansing crystals and nothing else. Leave the Wilderness kit on the Old School page.",
     page: "Prayer",
   },
   magic: {
@@ -696,7 +1244,31 @@ const RS3_NOTE: Record<string, Note> = {
     afk: "Some tasks walk to you. Not the whole 99.",
     fast: "A skip list, the right weapon, and the master the wiki ranks.",
     watch: "Do not put Nieve on this page. She is Old School. Do not write Reaper tasks as Slayer training.",
-    words: "Task: the monster a master assigns. Skip: you cancel a bad one with points. Block: you lock a monster off the list. Weakness: the style that monster hates.",
+    words: "Task: the monster a master assigns. Turael is in Taverley. Mazchna is in Canifis. Vannaka is in the Edgeville dungeon. Duradel is upstairs in Shilo Village. Kuradal is inside the Ancient Cavern, after Barbarian Training. Laniakea is on Anachronia. Skip: cancel a bad task with points. Block: lock a monster off the list.",
+    route: [
+      {
+        band: "1–50",
+        method: "Points, then a master you can reach. Turael is the point tool.",
+        place: "Turael is in Taverley, by the cave. Mazchna is in Canifis. Vannaka is in the Edgeville dungeon.",
+        click: "Take the task, kill what he named, return. Use the style that matches the weakness.",
+        leave: "Leave Turael once the points exist and a better master will take you.",
+      },
+      {
+        band: "50–90",
+        method: "Kuradal or Duradel. Block the tasks you will not do.",
+        place: "Kuradal is in the Ancient Cavern, down the whirlpool by Otto's Grotto. That wants Barbarian Training. Duradel is upstairs in Shilo Village.",
+        click: "Helmet on. Aggression potion only if the task walks to you. Skip with points, do not slog a task you already decided was junk.",
+        leave: "Leave for Laniakea when her island will take you.",
+      },
+      {
+        band: "90+",
+        method: "Laniakea. Reaper is a boss assignment. It is not this page.",
+        place: "Anachronia. The island is the door. Her cave is on it.",
+        click: "Take the task, go where she sent you, use the weakness. Block the ones that waste the cluster.",
+        leave: "Leave a Reaper task on the Bosses page. 120 is a cape. 99 already did the job for most fights.",
+      },
+    ],
+    inventory: "A Slayer helmet, the weapon for the weakness, food, and a teleport back to the master. Leave the Old School cannon plan on the other client.",
     page: "Slayer",
   },
   hunter: {
@@ -1071,6 +1643,7 @@ export function skillGuides(): SkillGuide[] {
     const trainPage = note?.train ?? (osrs ? `Pay-to-play_${page}_training` : `${page}_training`);
     const train = osrs ? osrsWiki(trainPage) : rs3Wiki(trainPage);
     const client = osrs ? "Old School RuneScape" : "RuneScape";
+    const worldKey = key === "runecrafting" ? "runecraft" : key;
     const tagline = note?.tagline ?? "Confirm the live wiki for the method.";
     const deck =
       note?.deck ??
@@ -1102,6 +1675,7 @@ export function skillGuides(): SkillGuide[] {
         note?.stop ??
         "Stop when you have the level you came for. A quest, a prayer, or a weapon. Level 99 is a cape. You do not need it to use the skill.",
       words: note?.words,
+      world: REAL_WORLD[worldKey] ?? "This skill is a job with a place, a tool, and a bill. The live wiki keeps the rate.",
       wiki,
       train,
       moving: note?.moving,

@@ -27,6 +27,7 @@ import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LumbRouteImport } from './routes/lumb'
 import { Route as MerchRouteImport } from './routes/merch'
 import { Route as PvpRouteImport } from './routes/pvp'
+import { Route as QuestsRouteImport } from './routes/quests'
 import { Route as SenntistenRouteImport } from './routes/senntisten'
 import { Route as SitesRouteImport } from './routes/sites'
 import { Route as StillRouteImport } from './routes/still'
@@ -135,6 +136,11 @@ const MerchRoute = MerchRouteImport.update({
 const PvpRoute = PvpRouteImport.update({
   id: '/pvp',
   path: '/pvp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestsRoute = QuestsRouteImport.update({
+  id: '/quests',
+  path: '/quests',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SenntistenRoute = SenntistenRouteImport.update({
@@ -252,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/lumb': typeof LumbRoute
   '/merch': typeof MerchRoute
   '/pvp': typeof PvpRoute
+  '/quests': typeof QuestsRoute
   '/senntisten': typeof SenntistenRoute
   '/sites': typeof SitesRoute
   '/still': typeof StillRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/lumb': typeof LumbRoute
   '/merch': typeof MerchRoute
   '/pvp': typeof PvpRoute
+  '/quests': typeof QuestsRoute
   '/senntisten': typeof SenntistenRoute
   '/sites': typeof SitesRoute
   '/still': typeof StillRoute
@@ -331,6 +339,7 @@ export interface FileRoutesById {
   '/lumb': typeof LumbRoute
   '/merch': typeof MerchRoute
   '/pvp': typeof PvpRoute
+  '/quests': typeof QuestsRoute
   '/senntisten': typeof SenntistenRoute
   '/sites': typeof SitesRoute
   '/still': typeof StillRoute
@@ -372,6 +381,7 @@ export interface FileRouteTypes {
     | '/lumb'
     | '/merch'
     | '/pvp'
+    | '/quests'
     | '/senntisten'
     | '/sites'
     | '/still'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/lumb'
     | '/merch'
     | '/pvp'
+    | '/quests'
     | '/senntisten'
     | '/sites'
     | '/still'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/lumb'
     | '/merch'
     | '/pvp'
+    | '/quests'
     | '/senntisten'
     | '/sites'
     | '/still'
@@ -490,6 +502,7 @@ export interface RootRouteChildren {
   LumbRoute: typeof LumbRoute
   MerchRoute: typeof MerchRoute
   PvpRoute: typeof PvpRoute
+  QuestsRoute: typeof QuestsRoute
   SenntistenRoute: typeof SenntistenRoute
   SitesRoute: typeof SitesRoute
   StillRoute: typeof StillRoute
@@ -637,6 +650,13 @@ declare module '@tanstack/react-router' {
       path: '/pvp'
       fullPath: '/pvp'
       preLoaderRoute: typeof PvpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quests': {
+      id: '/quests'
+      path: '/quests'
+      fullPath: '/quests'
+      preLoaderRoute: typeof QuestsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/senntisten': {
@@ -794,6 +814,7 @@ const rootRouteChildren: RootRouteChildren = {
   LumbRoute: LumbRoute,
   MerchRoute: MerchRoute,
   PvpRoute: PvpRoute,
+  QuestsRoute: QuestsRoute,
   SenntistenRoute: SenntistenRoute,
   SitesRoute: SitesRoute,
   StillRoute: StillRoute,

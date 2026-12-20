@@ -19,7 +19,7 @@ export function SiteFooter() {
         <Link to="/legal">Legal</Link>
       </nav>
       <p className="mt-2">
-        <a href="mailto:russell.christefer@gmail.com">russell.christefer@gmail.com</a>
+        <a href="mailto:worthlessabyss@mail.grokbot.com">worthlessabyss@mail.grokbot.com</a>
       </p>
       <p className="mt-2">
         XDruid I [Alpha] is the Studio’s own game. It is not on this desk.{" "}

@@ -1,9 +1,10 @@
-/** Creator shops that opened with their own goods on 6 December 2026. Tips, codes, parked domains, and password stores are not here. */
+/** Creator shops with their own goods, checked 9 December 2026. Tips, codes, parked domains, and password stores are not here. */
 export type MerchLink = { href: string; label: string };
 
 const JAGEX: MerchLink[] = [
   { href: "https://runescapemerch.com/", label: "US and Canada" },
   { href: "https://runescapemerch.co/", label: "Rest of world" },
+  { href: "https://epicdesk.shop/collections/runescape", label: "Deskmats" },
 ];
 
 export const STREAMER_MERCH: Record<string, MerchLink[]> = {
@@ -33,4 +34,8 @@ export const STREAMER_MERCH: Record<string, MerchLink[]> = {
   itrolledu: [{ href: "https://itrolledu-shop.fourthwall.com/", label: "Shop" }],
   mukluk: [{ href: "https://mukluk-shop.fourthwall.com/", label: "Shop" }],
   hanarisu: [{ href: "https://uwumarket.us/collections/hanarisu", label: "Shop" }],
+  mmorpg: [{ href: "https://mmorpg-shop.fourthwall.com/", label: "Shop" }],
+  theoatrix: [{ href: "https://theoatrix.shop/", label: "Shop" }],
+  cloverbug69: [{ href: "https://cloverbug69-1-shop.fourthwall.com/", label: "Shop" }],
+  only_trails: [{ href: "https://only-trails-shop.fourthwall.com/", label: "Shop" }],
 };

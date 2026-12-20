@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { TodayDesk } from "@/components/today-desk";
 import { TownHero } from "@/components/town-hero";
-import { OracleLine } from "@/components/oracle-line";
 import { StillPhoto } from "@/components/still-photo";
 import { paintRSYellow, ensurePlateFont, plateMetrics, putStillOnDesk, layoutPack, packBounds, pickRandom, loadStill, eraCaption, captionForSrc, FALLBACK } from "@/desk";
 import { loadStudioSave, writeStudioSave } from "@/desk/save";
@@ -86,10 +85,6 @@ export function Studio() {
   const [world, setWorld] = useState(saved.world ?? "");
   const [discord, setDiscord] = useState(saved.discord ?? "");
   const [grind, setGrind] = useState(saved.grind ?? "");
-  const [heroTown, setHeroTown] = useState<{ name: string; edition: Edition }>({
-    name: "Lumbridge",
-    edition: saved.edition === "RS3" ? "RS3" : "OSRS",
-  });
   const [customSrc, setCustomSrc] = useState<string | null>(null);
   const [deskStillSrc, setDeskStillSrc] = useState<string | null>(() => {
     if (boot.still) return boot.still;
@@ -1445,16 +1440,7 @@ export function Studio() {
     <div className="home-desk min-h-dvh text-fg">
       <EggToast />
       <SiteHeader asHeading clock={false} skip={{ href: "#desk", label: "Skip to desk" }} />
-      <nav aria-label="Start" className="mb-2 flex flex-wrap justify-center gap-2 px-3">
-        <a href="#desk" className="rs-chip min-h-11 text-xs">
-          Open the desk
-        </a>
-        <a href="https://xdruidi.grok.me/" target="_blank" rel="noopener noreferrer" className="rs-chip min-h-11 text-xs">
-          XDruid I
-        </a>
-      </nav>
-      <TownHero onTown={(name, ed) => setHeroTown({ name, edition: ed })} />
-      <OracleLine place={heroTown.name} edition={heroTown.edition} />
+      <TownHero />
       <TodayDesk />
       <section className="page-band py-6">
         <h2 className="section-h2">Places to visit</h2>
@@ -2749,7 +2735,7 @@ export function Studio() {
             <span className="text-faint">·</span>
             <Link to="/x-live">X live</Link>
             <span className="text-faint">·</span>
-            <a href="mailto:russell.christefer@gmail.com">russell.christefer@gmail.com</a>
+            <a href="mailto:worthlessabyss@mail.grokbot.com">worthlessabyss@mail.grokbot.com</a>
             <span className="text-faint">·</span>
             <a
               href="https://legal.jagex.com/docs/policies/fan-content-policy"

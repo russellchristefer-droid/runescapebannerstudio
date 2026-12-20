@@ -26,7 +26,11 @@ function SkillsPage() {
         <h1 className="page-h1 site-title mt-1">Skills</h1>
         <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-muted">
           Two clients. Open a skill for the route: unlock, cost, early / mid / late, what to wear, and the mistake that
-          burns the hour.
+          burns the hour. The quest that opens the hour is on{" "}
+          <a className="text-parchment" href="/quests">
+            Quests
+          </a>
+          .
         </p>
         <p className="mx-auto mt-1 max-w-2xl text-center text-sm text-muted">
           XP rates move. Use the live wiki for the number. This page is the route.

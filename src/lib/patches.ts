@@ -3,6 +3,10 @@ export const PATCH_LINKS = [
     title: "Old School RuneScape",
     links: [
       {
+        label: "Christmas 2026, 16 December",
+        href: "https://secure.runescape.com/m=news/christmas-2026--native-mobile-ge-notifications?oldschool=1",
+      },
+      {
         label: "Official Old School news",
         href: "https://secure.runescape.com/m=news/archive?oldschool=1",
       },
@@ -19,6 +23,14 @@ export const PATCH_LINKS = [
   {
     title: "RuneScape",
     links: [
+      {
+        label: "Enchanted bolts and gifting, 15 December",
+        href: "https://secure.runescape.com/m=news/19770-enchanted-bolts-rebalance--cosmetic-gifting-",
+      },
+      {
+        label: "Return to RuneScape, 2 December",
+        href: "https://secure.runescape.com/m=news/19751-december-2nd-mega-patch-notes",
+      },
       {
         label: "Official RuneScape news",
         href: "https://secure.runescape.com/m=news/list?cat=1&page=1",

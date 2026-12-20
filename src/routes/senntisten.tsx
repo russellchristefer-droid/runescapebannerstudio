@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LedgerSheet } from "@/components/ledger-sheet";
 import { RS3_LEDGER } from "@/lib/ledgers";
+import { pageMeta } from "@/lib/page-title";
 
 export const Route = createFileRoute("/senntisten")({
+  head: () => pageMeta("Senntisten ledger", "RuneScape methods. The official wiki keeps the hour."),
   component: SenntistenLedger,
 });
 

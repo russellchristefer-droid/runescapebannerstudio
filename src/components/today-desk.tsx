@@ -119,25 +119,44 @@ export function TodayDesk() {
         </article>
       </div>
       <p className="mx-auto mt-4 max-w-3xl text-xs leading-relaxed text-muted">
-        Desk read, 31 October 2026. The posts win if they move.{" "}
+        Desk read, 19 December 2026. The posts win if they move.{" "}
         <a
           className="text-parchment"
-          href="https://secure.runescape.com/m=news/old-school-roadmap?oldschool=1"
+          href="https://secure.runescape.com/m=news/christmas-2026--native-mobile-ge-notifications?oldschool=1"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Old School roadmap (27 Oct)
-        </a>
-        : The Fractured Archive is out. Quest Month starts 3 November. Hardcore Worlds are dated 4 November.{" "}
+          Old School Christmas 2026
+        </a>{" "}
+        is the last game update of the year. Anti-Santa is in Varrock Square until 13 January. The livestream on that
+        post ran on 17 December.{" "}
         <a
           className="text-parchment"
-          href="https://www.jagex.com/news/runefest-2026-jagex-unveils-fourth-mmo-in-the-runescape-franchise-plus-runescape-reignited-old-school-menaphos-and-more-at-biggest-runefest-ever"
+          href="https://secure.runescape.com/m=news/19751-december-2nd-mega-patch-notes"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Jagex RuneFest note (5 Oct)
-        </a>
-        : RuneScape Reignited is dated 2 December. A fourth franchise game was announced and not named. Dragonwilds Luminance is dated for December.
+          Return to RuneScape
+        </a>{" "}
+        landed 2 December.{" "}
+        <a
+          className="text-parchment"
+          href="https://www.jagex.com/news/jagex-launches-luminance-bringing-prayer-and-elves-to-runescape-dragonwilds-in-free-update"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Dragonwilds Luminance
+        </a>{" "}
+        landed 8 December.{" "}
+        <a
+          className="text-parchment"
+          href="https://secure.runescape.com/m=news/19770-enchanted-bolts-rebalance--cosmetic-gifting-"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Enchanted bolts and cosmetic gifting
+        </a>{" "}
+        opened 15 December.
       </p>
     </section>
   );

@@ -15,7 +15,7 @@ The colours below are Old School partyhats — the same inventory icons from the
 | ![Black partyhat](docs/partyhats/black-partyhat.png) Black | Out of scope. If you wanted that, this is the wrong repo. |
 
 Company: XDruid-I ALPHA LLC
-Member: Christefer Lee Russell-Barnett · russell.christefer@gmail.com
+Member: Christefer Lee Russell-Barnett · worthlessabyss@mail.grokbot.com
 © 2026 XDruid-I ALPHA LLC. Patent pending. No application number is printed here.
 
 A security mail and a rights-holder take-down use the same address. Do not send a Bank PIN. Do not attach a token.

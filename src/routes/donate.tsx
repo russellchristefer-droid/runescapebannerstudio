@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BackLink } from "@/components/back-link";
 import { CASH_APP, CASH_HANDLE } from "@/components/site-footer";
+import { pageMeta } from "@/lib/page-title";
 
 export const Route = createFileRoute("/donate")({
+  head: () => pageMeta("Cash App", "Optional tip to the desk. Not a purchase of game art. XDruid-I ALPHA LLC."),
   component: DonatePage,
 });
 
@@ -22,8 +24,8 @@ function DonatePage() {
           Not a guild bank.
         </p>
         <p className="text-sm">
-          <a className="text-parchment" href="mailto:russell.christefer@gmail.com">
-            russell.christefer@gmail.com
+          <a className="text-parchment" href="mailto:worthlessabyss@mail.grokbot.com">
+            worthlessabyss@mail.grokbot.com
           </a>
         </p>
         <a

@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LedgerSheet } from "@/components/ledger-sheet";
 import { OSRS_LEDGER } from "@/lib/ledgers";
+import { pageMeta } from "@/lib/page-title";
 
 export const Route = createFileRoute("/guthix-ledger")({
+  head: () => pageMeta("Guthix ledger", "Old School methods. The official wiki keeps the hour."),
   component: GuthixLedger,
 });
 
