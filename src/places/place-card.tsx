@@ -59,16 +59,12 @@ export function PlaceCard({
   const href = hrefFor(to, params);
   const [gone, setGone] = useState(false);
   const canBanner = Boolean(src && edition && placeId);
-  if (!src) return null;
   if (kind === "Boss") {
-    if (gone) return null;
     return (
       <li className="boss-slot">
         <article className="boss-card">
           <AppLink href={href} className="boss-card-still">
-            {gone ? (
-              <span className="boss-card-empty">Still needed</span>
-            ) : (
+            {src && !gone ? (
               <img
                 src={src}
                 alt={alt}
@@ -77,6 +73,10 @@ export function PlaceCard({
                 decoding="async"
                 onError={() => setGone(true)}
               />
+            ) : (
+              <span className="boss-card-empty" style={wash ? { background: wash } : undefined}>
+                {name.slice(0, 1)}
+              </span>
             )}
           </AppLink>
           <AppLink href={href} className="boss-card-name" style={hue ? { color: hue } : undefined}>
@@ -84,19 +84,16 @@ export function PlaceCard({
           </AppLink>
           <p className="boss-card-line">{caption || `${game}`}</p>
           <div className="boss-card-actions">
-            {canBanner ? (
-              <>
-                <AppLink href={href} className="rs-chip">
-                  Open
-                </AppLink>
-                <UseOnBanner src={src} edition={edition!} placeId={placeId!} />
-              </>
-            ) : null}
+            <AppLink href={href} className="rs-chip">
+              Open
+            </AppLink>
+            {canBanner && !gone ? <UseOnBanner src={src!} edition={edition!} placeId={placeId!} /> : null}
           </div>
         </article>
       </li>
     );
   }
+  if (!src) return null;
   return (
     <li
       className={

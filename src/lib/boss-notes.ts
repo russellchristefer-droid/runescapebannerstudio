@@ -51,6 +51,85 @@ export function bossWipe(note: BossNote) {
   return note.wipe ?? note.method[0] ?? "Confirm the wipe on the wiki for this hour.";
 }
 
+function brief(
+  id: string,
+  title: string,
+  edition: "OSRS" | "RS3",
+  role: string,
+  wipe: string,
+  wiki: string,
+): BossNote {
+  return {
+    id,
+    title,
+    edition,
+    role,
+    style: "Confirm the live style on the wiki.",
+    pray: "Confirm the prayer on the wiki for this hour.",
+    start: ["The wiki keeps the door."],
+    kit: ["What the live page lists."],
+    route: ["Wiki for the hour."],
+    method: ["This card is the name. The wiki keeps the method."],
+    wipe,
+    wiki,
+  };
+}
+
+const EXTRA_NOTES: Record<string, BossNote> = {
+  barrows: brief("barrows", "Barrows", "OSRS", "Six brothers, one chest", "A brother you prayed the wrong style for.", "https://oldschool.runescape.wiki/w/Barrows"),
+  dks: brief("dks", "Dagannoth Kings", "OSRS", "Three kings, one cave", "A spin you did not pray, or a king you left on the pile.", "https://oldschool.runescape.wiki/w/Dagannoth_Kings"),
+  obor: brief("obor", "Obor", "OSRS", "Free hill-giant boss", "A rock you stood under.", "https://oldschool.runescape.wiki/w/Obor"),
+  bryophyta: brief("bryophyta", "Bryophyta", "OSRS", "Free moss-giant boss", "A vine you did not cut.", "https://oldschool.runescape.wiki/w/Bryophyta"),
+  brutus: brief("brutus", "Brutus", "OSRS", "Free cow-field boss", "A telegraph you did not walk.", "https://oldschool.runescape.wiki/w/Brutus"),
+  doom: brief("doom", "Doom of Mokhaiotl", "OSRS", "Varlamore boss", "A mechanic the live page names. Confirm it.", "https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl"),
+  moons: brief("moons", "Moons of Peril", "OSRS", "Three moons, one chest", "A moon you treated as the wrong style.", "https://oldschool.runescape.wiki/w/Moons_of_Peril"),
+  tempoross: brief("tempoross", "Tempoross", "OSRS", "Fishing boss", "A fire you left, or a wave you stood in.", "https://oldschool.runescape.wiki/w/Tempoross"),
+  wintertodt: brief("wintertodt", "Wintertodt", "OSRS", "Firemaking boss", "A brazier you left, or cold you did not eat through.", "https://oldschool.runescape.wiki/w/Wintertodt"),
+  zalcano: brief("zalcano", "Zalcano", "OSRS", "Mining boss", "A rock you did not throw, or a glow you stood in.", "https://oldschool.runescape.wiki/w/Zalcano"),
+  skotizo: brief("skotizo", "Skotizo", "OSRS", "Catacombs altar", "An altar you left up.", "https://oldschool.runescape.wiki/w/Skotizo"),
+  hespori: brief("hespori", "Hespori", "OSRS", "Farming boss", "A flower you did not walk.", "https://oldschool.runescape.wiki/w/Hespori"),
+  mimic: brief("mimic", "The Mimic", "OSRS", "Clue casket", "A mimic you opened like a casket.", "https://oldschool.runescape.wiki/w/The_Mimic"),
+  phosani: brief("phosani", "Phosani's Nightmare", "OSRS", "Solo nightmare", "A parasite you ignored.", "https://oldschool.runescape.wiki/w/Phosani%27s_Nightmare"),
+  galvek: brief("galvek", "Galvek", "OSRS", "Dragon Slayer II", "A phase you stayed in the wrong style for.", "https://oldschool.runescape.wiki/w/Galvek"),
+  fragment: brief("fragment", "Fragment of Seren", "OSRS", "Song of the Elves", "A special you did not walk.", "https://oldschool.runescape.wiki/w/Fragment_of_Seren"),
+  revmale: brief("revmale", "Revenant maledictus", "OSRS", "Wilderness revenant", "A skull, or a player on the walk in.", "https://oldschool.runescape.wiki/w/Revenant_maledictus"),
+  gryphon: brief("gryphon", "Shellbane gryphon", "OSRS", "Slayer boss", "A style the live page names. Confirm it.", "https://oldschool.runescape.wiki/w/Shellbane_gryphon"),
+  crab: brief("crab", "Gemstone Crab", "OSRS", "World boss", "A gem phase you treated as a normal hit.", "https://oldschool.runescape.wiki/w/Gemstone_Crab"),
+  maggot: brief("maggot", "Maggot King", "OSRS", "Instanced boss", "A mechanic the live page names. Confirm it.", "https://oldschool.runescape.wiki/w/Maggot_King"),
+  madangel: brief("madangel", "Mad Angel", "OSRS", "Instanced boss", "A mechanic the live page names. Confirm it.", "https://oldschool.runescape.wiki/w/Mad_Angel"),
+  osrsaraxxor: brief("osrsaraxxor", "Araxxor", "OSRS", "Slayer boss", "An acid tile, or a spider you left up.", "https://oldschool.runescape.wiki/w/Araxxor"),
+  deranged: brief("deranged", "Deranged Archaeologist", "OSRS", "Fossil Island", "A special you stood in.", "https://oldschool.runescape.wiki/w/Deranged_Archaeologist"),
+  archive: brief("archive", "The Fractured Archive", "OSRS", "Raid · Chasm of Tears", "A room you treated as the last one.", "https://oldschool.runescape.wiki/w/The_Fractured_Archive"),
+  wrathmaw: brief("wrathmaw", "Wrathmaw", "OSRS", "Wyrm boss", "A telegraph you did not walk.", "https://oldschool.runescape.wiki/w/Wrathmaw"),
+  amascut: brief("amascut", "Amascut, the Devourer", "RS3", "Enrage boss", "An enrage mechanic you treated as the last phase.", "https://runescape.wiki/w/Amascut,_the_Devourer"),
+  rs3corp: brief("rs3corp", "Corporeal Beast", "RS3", "Cave boss", "A core you did not clear.", "https://runescape.wiki/w/Corporeal_Beast"),
+  rs3dks: brief("rs3dks", "Dagannoth Kings", "RS3", "Three kings", "A spin you did not pray.", "https://runescape.wiki/w/Dagannoth_Kings"),
+  rot6: brief("rot6", "Rise of the Six", "RS3", "Barrows team", "A brother you left on the wrong player.", "https://runescape.wiki/w/The_Barrows:_Rise_of_the_Six"),
+  bsd: brief("bsd", "Black Stone Dragon", "RS3", "Elite Dungeon 2", "A shadow or a breath you stood in.", "https://runescape.wiki/w/Black_stone_dragon"),
+  magister: brief("magister", "The Magister", "RS3", "Sophanem dungeon", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/The_Magister"),
+  seiryu: brief("seiryu", "Seiryu the Azure Serpent", "RS3", "Elite Dungeon 1", "A crystal you left, or a breath you stood in.", "https://runescape.wiki/w/Seiryu"),
+  furies: brief("furies", "Twin Furies", "RS3", "Heart of Gielinor", "A fury you treated as the other.", "https://runescape.wiki/w/Twin_Furies"),
+  hermod: brief("hermod", "Hermod, the Spirit of War", "RS3", "Rasial's hall", "A spirit you left up.", "https://runescape.wiki/w/Hermod,_the_Spirit_of_War"),
+  nakatra: brief("nakatra", "Nakatra, Devourer Eternal", "RS3", "Sanctum", "An enrage call you missed.", "https://runescape.wiki/w/Nakatra"),
+  ivar: brief("ivar", "Ivar, King of Bones", "RS3", "2026 boss", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/Ivar,_King_of_Bones"),
+  silverquill: brief("silverquill", "Silverquill, the Dreadhog", "RS3", "2026 boss", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/Silverquill"),
+  mhekar: brief("mhekar", "Flesh-hatcher Mhekarnahz", "RS3", "2025 boss", "A hatch you left up.", "https://runescape.wiki/w/Flesh-hatcher_Mhekarnahz"),
+  ghrazi: brief("ghrazi", "The Ghrazi Blood Knights", "RS3", "2026 duo", "A knight you treated as the other.", "https://runescape.wiki/w/The_Ghrazi_Blood_Knights"),
+  gate: brief("gate", "The Gate of Elidinis", "RS3", "Skilling boss", "A node you left, or a timer you ignored.", "https://runescape.wiki/w/The_Gate_of_Elidinis"),
+  zemvork: brief("zemvork", "Zemouregal & Vorkath", "RS3", "Fort Forinthry", "A phase you stayed on the wrong target for.", "https://runescape.wiki/w/Zemouregal_%26_Vorkath"),
+  masuta: brief("masuta", "Masuta the Ascended", "RS3", "Elite Dungeon 1", "A wave you stood in.", "https://runescape.wiki/w/Masuta_the_Ascended"),
+  crassian: brief("crassian", "Crassian Leviathan", "RS3", "Elite Dungeon 2", "A tentacle or a breath you stood in.", "https://runescape.wiki/w/Crassian_Leviathan"),
+  verak: brief("verak", "Verak Lith", "RS3", "Elite Dungeon 3", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/Verak_Lith"),
+  taraket: brief("taraket", "Taraket the Necromancer", "RS3", "Elite Dungeon 3", "A summon you left up.", "https://runescape.wiki/w/Taraket_the_Necromancer"),
+  astellarn: brief("astellarn", "Astellarn", "RS3", "Elite Dungeon 2", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/Astellarn"),
+  osseous: brief("osseous", "Osseous", "RS3", "Rex Matriarch", "A matriarch mechanic you treated as Rex.", "https://runescape.wiki/w/Osseous"),
+  rexmat: brief("rexmat", "Rex Matriarchs", "RS3", "Anachronia", "A matriarch you treated as a king.", "https://runescape.wiki/w/Rex_Matriarchs"),
+  sanctguard: brief("sanctguard", "The Sanctum Guardian", "RS3", "Sanctum of Rebirth", "A guardian you treated as the last room.", "https://runescape.wiki/w/The_Sanctum_Guardian"),
+  kezalam: brief("kezalam", "Kezalam, the Wanderer", "RS3", "Wanderer", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/Kezalam"),
+  vermyx: brief("vermyx", "Vermyx, Brood Mother", "RS3", "Brood", "A brood you left up.", "https://runescape.wiki/w/Vermyx"),
+  legiones: brief("legiones", "Legiones", "RS3", "Ascension", "A legio you treated as the last one.", "https://runescape.wiki/w/Legiones"),
+};
+
 export const BOSS_NOTES: Record<string, BossNote> = {
   toa: {
     id: "toa",
@@ -1500,6 +1579,7 @@ export const BOSS_NOTES: Record<string, BossNote> = {
     wipe: "No antifire, or a player on the walk in.",
     wiki: "https://runescape.wiki/w/King_Black_Dragon",
   },
+  ...EXTRA_NOTES,
 };
 
 export function noteFor(id: string) {
