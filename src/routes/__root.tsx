@@ -9,28 +9,36 @@ import { WorldEggs } from "@/components/world-eggs";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "RuneScape Banner Studio";
+const SITE_DESC =
+  "Educational fan desk for Old School RuneScape and RuneScape: quests, skills, towns, the bestiary, and stream plates. Operated by XDruid-I ALPHA LLC. Not a Jagex product.";
 
-function publicAppHost() {
+function publicOrigin() {
   const raw = String(import.meta.env.VITE_PUBLIC_HOSTNAME ?? "").trim();
   const host = raw.split(",")[0].trim().split(":")[0].toLowerCase();
-  if (!host.endsWith(".grok.me")) return "";
-  if (host.includes("vercel")) return "";
-  return host;
+  if (!host.endsWith(".grok.me") || host.includes("vercel")) {
+    return "https://runescapebannerstudio.grok.me";
+  }
+  return `https://${host}`;
+}
+
+function publicPath(pathname: string | undefined) {
+  if (!pathname || pathname === "/") return "/";
+  return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
 }
 
 export const Route = createRootRoute({
-  head: () => {
-    const host = publicAppHost();
-    const origin = host ? `https://${host}` : "https://runescapebannerstudio.grok.me";
+  head: ({ matches }) => {
+    const origin = publicOrigin();
+    const path = publicPath(matches[matches.length - 1]?.pathname);
+    const pageUrl = `${origin}${path}`;
     const xBanner = `${origin}/x-banner-20260923b.jpg`;
     const ogImage = `${origin}/og-20260923b.jpg`;
-    const desc = "Fan desk for Twitch plates and local clips. Operated by XDruid-I ALPHA LLC. Studio for XDruid I [Alpha], which is not hosted here. Not a Jagex product.";
     return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: APP_NAME },
-      { name: "description", content: desc },
+      { name: "description", content: SITE_DESC },
       { name: "theme-color", content: "#0c0d12" },
       { name: "color-scheme", content: "dark" },
       { name: "robots", content: "index,follow" },
@@ -39,8 +47,10 @@ export const Route = createRootRoute({
       { name: "application-name", content: APP_NAME },
       { name: "apple-mobile-web-app-title", content: APP_NAME },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: APP_NAME },
       { property: "og:title", content: APP_NAME },
-      { property: "og:description", content: desc },
+      { property: "og:description", content: SITE_DESC },
+      { property: "og:url", content: pageUrl },
       { property: "og:locale", content: "en_GB" },
       ...(ogImage
         ? [
@@ -49,7 +59,7 @@ export const Route = createRootRoute({
             { property: "og:image:height", content: "630" },
             { name: "twitter:card", content: "summary_large_image" },
             { name: "twitter:title", content: APP_NAME },
-            { name: "twitter:description", content: desc },
+            { name: "twitter:description", content: SITE_DESC },
             { name: "twitter:image", content: ogImage },
           ]
         : []),
@@ -63,7 +73,26 @@ export const Route = createRootRoute({
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
       { rel: "dns-prefetch", href: "https://secure.runescape.com" },
-      { rel: "canonical", href: "https://runescapebannerstudio.grok.me/" },
+      { rel: "canonical", href: pageUrl },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: APP_NAME,
+          url: `${origin}/`,
+          inLanguage: "en-GB",
+          description: SITE_DESC,
+          publisher: {
+            "@type": "Organization",
+            name: "XDruid-I ALPHA LLC",
+            email: "worthlessabyss@mail.grokbot.com",
+            url: `${origin}/`,
+          },
+        }),
+      },
     ],
   };
   },
@@ -85,7 +114,7 @@ export const Route = createRootRoute({
     </div>
   ),
   component: () => (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
