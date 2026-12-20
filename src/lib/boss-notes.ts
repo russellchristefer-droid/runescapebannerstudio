@@ -76,22 +76,350 @@ function brief(
 }
 
 const EXTRA_NOTES: Record<string, BossNote> = {
-  barrows: brief("barrows", "Barrows", "OSRS", "Six brothers, one chest", "A brother you prayed the wrong style for.", "https://oldschool.runescape.wiki/w/Barrows"),
-  dks: brief("dks", "Dagannoth Kings", "OSRS", "Three kings, one cave", "A spin you did not pray, or a king you left on the pile.", "https://oldschool.runescape.wiki/w/Dagannoth_Kings"),
+  barrows: {
+    id: "barrows",
+    title: "Barrows",
+    edition: "OSRS",
+    role: "Six brothers, one chest",
+    style: "Magic or melee. Pray the brother you are on.",
+    pray: "Ahrim: Protect Magic. Karil: Protect Missiles. The four melee brothers: Protect Melee.",
+    start: [
+      "Morytania. Spade, food, prayer potions. Mort'ton teleport or the fairy ring.",
+      "Kill the brothers in any order. The tunnel is the last room.",
+    ],
+    kit: [
+      "Trident or the live mage weapon. Rune or better armour. Prayer potions.",
+      "Leave the scythe for later. This is a learning chest.",
+    ],
+    route: [
+      "Six mounds. Kill the brother, open the chest in the tunnel, run.",
+      "Do not stand in the tunnel while a brother is still up outside.",
+    ],
+    method: [
+      "Pray the style the brother uses. One wrong prayer is a wipe on the early trips.",
+      "The chest is the reward. The brothers are the door.",
+    ],
+    wipe: "A brother you prayed the wrong style for.",
+    wiki: "https://oldschool.runescape.wiki/w/Barrows",
+  },
+  dks: {
+    id: "dks",
+    title: "Dagannoth Kings",
+    edition: "OSRS",
+    role: "Three kings, one cave",
+    style: "All three. Rex is melee, Prime is mage, Supreme is ranged.",
+    pray: "Rex: Protect Melee. Prime: Protect Magic. Supreme: Protect Missiles. Switch when the spin starts.",
+    start: [
+      "Waterbirth Island. Fremennik trials done. Rock crabs on the way.",
+      "Bring a style for each king or a hybrid.",
+    ],
+    kit: [
+      "Whip or the live melee. Trident. Blowpipe or the live ranged.",
+      "Prayer potions. Food. Leave the scythe for the spin practice.",
+    ],
+    route: [
+      "Rex first if you are learning. Then Prime. Supreme last.",
+      "Do not pile all three. One spin you did not pray is the wipe.",
+    ],
+    method: [
+      "The cave is the fight. The kings are the styles. Switch before the spin lands.",
+    ],
+    wipe: "A spin you did not pray, or a king you left on the pile.",
+    wiki: "https://oldschool.runescape.wiki/w/Dagannoth_Kings",
+  },
+  wintertodt: {
+    id: "wintertodt",
+    title: "Wintertodt",
+    edition: "OSRS",
+    role: "Firemaking boss",
+    style: "Skilling. Firemaking is the bar.",
+    pray: "None. Warm clothing and food.",
+    start: [
+      "Northern Tundras of Kourend. Warm clothing or the pyro outfit.",
+      "Food or the bruma torch method. The wiki keeps the current meta.",
+    ],
+    kit: [
+      "Warm clothing. Tinderbox. Food or cakes. Leave the combat gear home.",
+    ],
+    route: [
+      "Light the braziers. Feed them. Repair when they break.",
+      "Do not stand in the cold when the health is low.",
+    ],
+    method: [
+      "This is a firemaking exam. The points are the reward. The cold is the wipe.",
+    ],
+    wipe: "A brazier you left, or cold you did not eat through.",
+    wiki: "https://oldschool.runescape.wiki/w/Wintertodt",
+  },
+  tempoross: {
+    id: "tempoross",
+    title: "Tempoross",
+    edition: "OSRS",
+    role: "Fishing boss",
+    style: "Skilling. Fishing is the bar.",
+    pray: "None. The fires and the waves are the damage.",
+    start: [
+      "The fishing platform. Harpoon or the live tool. Rope and hammer.",
+      "The wiki keeps the current solo or group method.",
+    ],
+    kit: [
+      "Fishing tool. Rope. Hammer. Food if you are learning.",
+    ],
+    route: [
+      "Fish the pools. Load the cannons. Put out the fires.",
+      "Do not stand in the wave when the energy is high.",
+    ],
+    method: [
+      "This is a fishing exam. The points are the reward. The fires and the wave are the wipe.",
+    ],
+    wipe: "A fire you left, or a wave you stood in.",
+    wiki: "https://oldschool.runescape.wiki/w/Tempoross",
+  },
+  zalcano: {
+    id: "zalcano",
+    title: "Zalcano",
+    edition: "OSRS",
+    role: "Mining boss",
+    style: "Skilling. Mining and smithing.",
+    pray: "None. The rocks and the glow are the damage.",
+    start: [
+      "Prifddinas. Song of the Elves done. Pickaxe and the live tool.",
+      "The wiki keeps the current method.",
+    ],
+    kit: [
+      "Pickaxe. The tool the page lists. Food if you are learning.",
+    ],
+    route: [
+      "Mine the rocks. Throw them. Avoid the glow.",
+      "Do not stand in the damage tiles.",
+    ],
+    method: [
+      "This is a mining exam. The points are the reward. The rocks and the glow are the wipe.",
+    ],
+    wipe: "A rock you did not throw, or a glow you stood in.",
+    wiki: "https://oldschool.runescape.wiki/w/Zalcano",
+  },
+  skotizo: {
+    id: "skotizo",
+    title: "Skotizo",
+    edition: "OSRS",
+    role: "Catacombs altar",
+    style: "Melee or the live style.",
+    pray: "Protect Melee. The altars are the mechanic.",
+    start: [
+      "Catacombs of Kourend. Dark totem pieces. The altar is the fight.",
+    ],
+    kit: [
+      "Arclight or the live weapon. Food. Prayer potions.",
+    ],
+    route: [
+      "Kill the altars. Then the boss. Do not leave an altar up.",
+    ],
+    method: [
+      "The altars are the door. Skotizo is the chest. One altar left is the wipe.",
+    ],
+    wipe: "An altar you left up.",
+    wiki: "https://oldschool.runescape.wiki/w/Skotizo",
+  },
+  hespori: {
+    id: "hespori",
+    title: "Hespori",
+    edition: "OSRS",
+    role: "Farming boss",
+    style: "Any. The flowers are the mechanic.",
+    pray: "Protect the style the page lists.",
+    start: [
+      "The farming guild. A seed. The patch is the door.",
+    ],
+    kit: [
+      "The weapon you train with. Food. The seed.",
+    ],
+    route: [
+      "Plant the seed. Fight the plant. Walk the flowers.",
+    ],
+    method: [
+      "This is a farming exam. The seed is the reward. The flowers are the wipe.",
+    ],
+    wipe: "A flower you did not walk.",
+    wiki: "https://oldschool.runescape.wiki/w/Hespori",
+  },
+  galvek: {
+    id: "galvek",
+    title: "Galvek",
+    edition: "OSRS",
+    role: "Dragon Slayer II",
+    style: "All three. Phase by phase.",
+    pray: "Phase by phase. Confirm the order on the wiki.",
+    start: [
+      "Dragon Slayer II. The island. Antifire.",
+    ],
+    kit: [
+      "Antifire. The styles the page lists. Food. Prayer potions.",
+    ],
+    route: [
+      "Phase by phase. Do not stay on the wrong style.",
+    ],
+    method: [
+      "This is a quest boss with phases. The wiki keeps the order. One wrong phase is the wipe.",
+    ],
+    wipe: "A phase you stayed in the wrong style for.",
+    wiki: "https://oldschool.runescape.wiki/w/Galvek",
+  },
+  phosani: {
+    id: "phosani",
+    title: "Phosani's Nightmare",
+    edition: "OSRS",
+    role: "Solo nightmare",
+    style: "Melee or the live style.",
+    pray: "Protect the style. The parasites are the mechanic.",
+    start: [
+      "The nightmare lair. The solo version. Supplies for a long fight.",
+    ],
+    kit: [
+      "The weapon the page lists. Food. Prayer potions. The parasites are the tax.",
+    ],
+    route: [
+      "Kill the parasites. Then the boss. Do not ignore them.",
+    ],
+    method: [
+      "This is the solo version. The parasites are the door. One ignored is the wipe.",
+    ],
+    wipe: "A parasite you ignored.",
+    wiki: "https://oldschool.runescape.wiki/w/Phosani%27s_Nightmare",
+  },
+  moons: {
+    id: "moons",
+    title: "Moons of Peril",
+    edition: "OSRS",
+    role: "Three moons, one chest",
+    style: "All three. One moon per style.",
+    pray: "Blood: Protect Melee. Blue: Protect Magic. Eclipse: Protect Missiles. Confirm on the wiki.",
+    start: [
+      "Varlamore. The temples. Supplies for three fights.",
+    ],
+    kit: [
+      "The styles the page lists. Food. Prayer potions.",
+    ],
+    route: [
+      "Three temples. One moon each. The chest is the reward.",
+    ],
+    method: [
+      "Three moons. Three styles. One wrong prayer is the wipe on the early trips.",
+    ],
+    wipe: "A moon you treated as the wrong style.",
+    wiki: "https://oldschool.runescape.wiki/w/Moons_of_Peril",
+  },
   obor: brief("obor", "Obor", "OSRS", "Free hill-giant boss", "A rock you stood under.", "https://oldschool.runescape.wiki/w/Obor"),
-  bryophyta: brief("bryophyta", "Bryophyta", "OSRS", "Free moss-giant boss", "A vine you did not cut.", "https://oldschool.runescape.wiki/w/Bryophyta"),
-  brutus: brief("brutus", "Brutus", "OSRS", "Free cow-field boss", "A telegraph you did not walk.", "https://oldschool.runescape.wiki/w/Brutus"),
-  doom: brief("doom", "Doom of Mokhaiotl", "OSRS", "Varlamore boss", "A mechanic the live page names. Confirm it.", "https://oldschool.runescape.wiki/w/Doom_of_Mokhaiotl"),
-  moons: brief("moons", "Moons of Peril", "OSRS", "Three moons, one chest", "A moon you treated as the wrong style.", "https://oldschool.runescape.wiki/w/Moons_of_Peril"),
-  tempoross: brief("tempoross", "Tempoross", "OSRS", "Fishing boss", "A fire you left, or a wave you stood in.", "https://oldschool.runescape.wiki/w/Tempoross"),
-  wintertodt: brief("wintertodt", "Wintertodt", "OSRS", "Firemaking boss", "A brazier you left, or cold you did not eat through.", "https://oldschool.runescape.wiki/w/Wintertodt"),
-  zalcano: brief("zalcano", "Zalcano", "OSRS", "Mining boss", "A rock you did not throw, or a glow you stood in.", "https://oldschool.runescape.wiki/w/Zalcano"),
-  skotizo: brief("skotizo", "Skotizo", "OSRS", "Catacombs altar", "An altar you left up.", "https://oldschool.runescape.wiki/w/Skotizo"),
-  hespori: brief("hespori", "Hespori", "OSRS", "Farming boss", "A flower you did not walk.", "https://oldschool.runescape.wiki/w/Hespori"),
-  mimic: brief("mimic", "The Mimic", "OSRS", "Clue casket", "A mimic you opened like a casket.", "https://oldschool.runescape.wiki/w/The_Mimic"),
-  phosani: brief("phosani", "Phosani's Nightmare", "OSRS", "Solo nightmare", "A parasite you ignored.", "https://oldschool.runescape.wiki/w/Phosani%27s_Nightmare"),
-  galvek: brief("galvek", "Galvek", "OSRS", "Dragon Slayer II", "A phase you stayed in the wrong style for.", "https://oldschool.runescape.wiki/w/Galvek"),
-  fragment: brief("fragment", "Fragment of Seren", "OSRS", "Song of the Elves", "A special you did not walk.", "https://oldschool.runescape.wiki/w/Fragment_of_Seren"),
+  fragment: {
+    id: "fragment",
+    title: "Fragment of Seren",
+    edition: "OSRS",
+    role: "Song of the Elves",
+    style: "Magic or the live style.",
+    pray: "Protect the style the page lists. The special is the mechanic.",
+    start: [
+      "Song of the Elves. Prifddinas. The chamber.",
+    ],
+    kit: [
+      "The weapon the page lists. Food. Prayer potions.",
+    ],
+    route: [
+      "Walk the special. Do not stand in it.",
+    ],
+    method: [
+      "This is a quest boss. The wiki keeps the special. One missed walk is the wipe.",
+    ],
+    wipe: "A special you did not walk.",
+    wiki: "https://oldschool.runescape.wiki/w/Fragment_of_Seren",
+  },
+  amascut: {
+    id: "amascut",
+    title: "Amascut, the Devourer",
+    edition: "RS3",
+    role: "Enrage boss",
+    style: "The live style. Enrage changes the fight.",
+    pray: "Soul Split. Deflect the style the page lists.",
+    start: [
+      "The desert. The temple. Enrage is the bar.",
+    ],
+    kit: [
+      "Best gear for the style. Supplies for the enrage.",
+    ],
+    route: [
+      "Phase by phase. Enrage adds mechanics. Confirm on the wiki.",
+    ],
+    method: [
+      "This is an enrage boss. The wiki keeps the phases. One missed mechanic is the wipe.",
+    ],
+    wipe: "An enrage mechanic you treated as the last phase.",
+    wiki: "https://runescape.wiki/w/Amascut,_the_Devourer",
+  },
+  seiryu: {
+    id: "seiryu",
+    title: "Seiryu the Azure Serpent",
+    edition: "RS3",
+    role: "Elite Dungeon 1",
+    style: "The live style.",
+    pray: "Soul Split. Deflect the breath.",
+    start: [
+      "Elite Dungeon 1. The temple. The crystals are the mechanic.",
+    ],
+    kit: [
+      "Best gear. Supplies. The crystals are the door.",
+    ],
+    route: [
+      "Clear the crystals. Walk the breath. Do not leave a crystal up.",
+    ],
+    method: [
+      "This is an elite dungeon boss. The crystals are the tax. One left is the wipe.",
+    ],
+    wipe: "A crystal you left, or a breath you stood in.",
+    wiki: "https://runescape.wiki/w/Seiryu",
+  },
+  bsd: {
+    id: "bsd",
+    title: "Black Stone Dragon",
+    edition: "RS3",
+    role: "Elite Dungeon 2",
+    style: "The live style.",
+    pray: "Soul Split. Deflect the shadow and the breath.",
+    start: [
+      "Elite Dungeon 2. Anachronia. The shadow is the mechanic.",
+    ],
+    kit: [
+      "Best gear. Supplies. Antifire if the page lists it.",
+    ],
+    route: [
+      "Walk the shadow. Walk the breath. Do not stand in either.",
+    ],
+    method: [
+      "This is an elite dungeon boss. The shadow and the breath are the tax.",
+    ],
+    wipe: "A shadow or a breath you stood in.",
+    wiki: "https://runescape.wiki/w/Black_stone_dragon",
+  },
+  furies: {
+    id: "furies",
+    title: "Twin Furies",
+    edition: "RS3",
+    role: "Heart of Gielinor",
+    style: "The live style.",
+    pray: "Soul Split. Deflect the style the page lists.",
+    start: [
+      "Heart of Gielinor. The corner. Two furies.",
+    ],
+    kit: [
+      "Best gear. Supplies. The two are the fight.",
+    ],
+    route: [
+      "Kill one, then the other. Do not treat them as the same.",
+    ],
+    method: [
+      "Two furies. Two mechanics. One wrong target is the wipe.",
+    ],
+    wipe: "A fury you treated as the other.",
+    wiki: "https://runescape.wiki/w/Twin_Furies",
+  },
   revmale: brief("revmale", "Revenant maledictus", "OSRS", "Wilderness revenant", "A skull, or a player on the walk in.", "https://oldschool.runescape.wiki/w/Revenant_maledictus"),
   gryphon: brief("gryphon", "Shellbane gryphon", "OSRS", "Slayer boss", "A style the live page names. Confirm it.", "https://oldschool.runescape.wiki/w/Shellbane_gryphon"),
   crab: brief("crab", "Gemstone Crab", "OSRS", "World boss", "A gem phase you treated as a normal hit.", "https://oldschool.runescape.wiki/w/Gemstone_Crab"),
@@ -101,14 +429,10 @@ const EXTRA_NOTES: Record<string, BossNote> = {
   deranged: brief("deranged", "Deranged Archaeologist", "OSRS", "Fossil Island", "A special you stood in.", "https://oldschool.runescape.wiki/w/Deranged_Archaeologist"),
   archive: brief("archive", "The Fractured Archive", "OSRS", "Raid · Chasm of Tears", "A room you treated as the last one.", "https://oldschool.runescape.wiki/w/The_Fractured_Archive"),
   wrathmaw: brief("wrathmaw", "Wrathmaw", "OSRS", "Wyrm boss", "A telegraph you did not walk.", "https://oldschool.runescape.wiki/w/Wrathmaw"),
-  amascut: brief("amascut", "Amascut, the Devourer", "RS3", "Enrage boss", "An enrage mechanic you treated as the last phase.", "https://runescape.wiki/w/Amascut,_the_Devourer"),
   rs3corp: brief("rs3corp", "Corporeal Beast", "RS3", "Cave boss", "A core you did not clear.", "https://runescape.wiki/w/Corporeal_Beast"),
   rs3dks: brief("rs3dks", "Dagannoth Kings", "RS3", "Three kings", "A spin you did not pray.", "https://runescape.wiki/w/Dagannoth_Kings"),
   rot6: brief("rot6", "Rise of the Six", "RS3", "Barrows team", "A brother you left on the wrong player.", "https://runescape.wiki/w/The_Barrows:_Rise_of_the_Six"),
-  bsd: brief("bsd", "Black Stone Dragon", "RS3", "Elite Dungeon 2", "A shadow or a breath you stood in.", "https://runescape.wiki/w/Black_stone_dragon"),
   magister: brief("magister", "The Magister", "RS3", "Sophanem dungeon", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/The_Magister"),
-  seiryu: brief("seiryu", "Seiryu the Azure Serpent", "RS3", "Elite Dungeon 1", "A crystal you left, or a breath you stood in.", "https://runescape.wiki/w/Seiryu"),
-  furies: brief("furies", "Twin Furies", "RS3", "Heart of Gielinor", "A fury you treated as the other.", "https://runescape.wiki/w/Twin_Furies"),
   hermod: brief("hermod", "Hermod, the Spirit of War", "RS3", "Rasial's hall", "A spirit you left up.", "https://runescape.wiki/w/Hermod,_the_Spirit_of_War"),
   nakatra: brief("nakatra", "Nakatra, Devourer Eternal", "RS3", "Sanctum", "An enrage call you missed.", "https://runescape.wiki/w/Nakatra"),
   ivar: brief("ivar", "Ivar, King of Bones", "RS3", "2026 boss", "A mechanic the live page names. Confirm it.", "https://runescape.wiki/w/Ivar,_King_of_Bones"),
