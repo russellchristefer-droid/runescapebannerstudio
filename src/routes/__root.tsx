@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SiteHeader } from "@/components/site-header";
@@ -94,6 +95,7 @@ export const Route = createRootRoute({
           <WorldEggs />
         </AuthProvider>
         <SiteFooter />
+        <Analytics />
         <Scripts />
       </body>
     </html>
